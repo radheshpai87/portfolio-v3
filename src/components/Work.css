@@ -393,8 +393,10 @@ a.fx-shot:focus-visible .fx-shot-open {
 }
 
 @media (min-width: 961px) {
+  /* the list fills the column beside the detail pane and scrolls inside it */
   .fx-list ul {
-    max-height: 620px;
+    flex: 1 1 0;
+    min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--line-2) transparent;
