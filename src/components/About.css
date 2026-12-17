@@ -129,3 +129,34 @@
     display: none;
   }
 }
+
+.about-lines {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+.about-lines > div {
+  display: grid;
+  grid-template-columns: 7ch minmax(0, 1fr);
+  gap: 16px;
+}
+.about-lines dt {
+  padding-top: 2px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.about-lines dd {
+  color: var(--fg-2);
+  line-height: 1.6;
+}
+.about-lines b {
+  color: var(--fg);
+  font-weight: 500;
+}
+@media (max-width: 560px) {
+  .about-lines > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

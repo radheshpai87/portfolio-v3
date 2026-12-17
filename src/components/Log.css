@@ -415,3 +415,16 @@
     font-size: 13.5px;
   }
 }
+
+/* ── Desktop: the log fits one screen and scrolls inside ─ */
+@media (min-width: 861px) and (min-height: 600px) {
+  .gitlog-rows {
+    max-height: clamp(380px, calc(100svh - 334px), 820px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+    /* fade the bottom edge so it reads as "more below" */
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+  }
+}

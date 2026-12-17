@@ -70,12 +70,33 @@ export default function About() {
         <div ref={ref} className={`about-grid ${inView ? 'in' : ''}`}>
           <div className="about-prose">
             <p className="about-big reveal" style={{ '--d': '0ms' }}>
-              I build software people actually run, and take things apart to see how they work.
+              I'm Radhesh, a CSE student in Mangalore who grew up in Abu Dhabi. I build software people actually run,
+              and take things apart to see how they work.
             </p>
-            <p className="reveal" style={{ '--d': '120ms' }}>
-              Mangalore, by way of Abu Dhabi. Mostly <b>Next.js, TypeScript, Python and PostgreSQL</b>, shipped in
-              Docker, security-first.
-            </p>
+            <dl className="about-lines">
+              <div className="reveal" style={{ '--d': '100ms' }}>
+                <dt className="mono">build</dt>
+                <dd>
+                  As <b>Technical Lead at Freelanzzers Tech</b>, I ship products local businesses run on: restaurant
+                  ordering, retail billing, and a clinic system that's live at a real clinic. Mostly{' '}
+                  <b>Next.js, TypeScript, Python and PostgreSQL</b>, self-hosted in Docker on a 2012 MacBook.
+                </dd>
+              </div>
+              <div className="reveal" style={{ '--d': '180ms' }}>
+                <dt className="mono">lead</dt>
+                <dd>
+                  <b>President of YENTECH</b>, my college's tech club, where I've run hackathons and Google Cloud
+                  events, and <b>Chief Advisor</b> to the AWS Student Builder Group.
+                </dd>
+              </div>
+              <div className="reveal" style={{ '--d': '260ms' }}>
+                <dt className="mono">break</dt>
+                <dd>
+                  Security-first by habit. I read binaries for fun and I'm working through ethical hacking and reverse
+                  engineering, which is why this site looks like a terminal.
+                </dd>
+              </div>
+            </dl>
           </div>
 
           <figure className="struct reveal" style={{ '--d': '150ms' }}>

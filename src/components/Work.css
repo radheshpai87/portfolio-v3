@@ -513,3 +513,51 @@ a.fx-shot:focus-visible .fx-shot-open {
   color: #3fd17a;
   font-size: 11px;
 }
+
+/* ── Desktop: the whole work box fits one screen ──────── */
+@media (min-width: 961px) and (min-height: 600px) {
+  .fx {
+    height: clamp(560px, calc(100svh - 200px), 940px);
+  }
+  .fx-view {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto; /* only kicks in on short screens */
+    scrollbar-width: thin;
+  }
+  /* the screenshot gives up space so the text and buttons always fit */
+  .fx-shot {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 110px;
+  }
+  .fx-shot-img {
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .fx-shot-img > img,
+  .fx-shot-img > .fx-ph,
+  .fx-shot-img > .fx-term {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+  .fx-body,
+  .fx-actions,
+  .fx-view-head,
+  .fx-title,
+  .fx-sig,
+  .fx-award,
+  .fx-prod {
+    flex: none;
+  }
+  .fx-body {
+    margin-top: 20px;
+  }
+}
