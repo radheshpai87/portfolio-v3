@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { commits, branches, certs, openSource } from '../data';
+import { commits, branches, certs } from '../data';
 import { useInView, useMedia } from '../hooks';
 import SectionHead from './SectionHead';
 import './Log.css';
@@ -249,36 +249,6 @@ export default function Log() {
           </ol>
 
           <PhotoStack photos={active?.photos} at={hover} />
-
-          <div className="oss mono">
-            <div>
-              <span className="t-fn">$</span> gh pr list --author radheshpai87 --state merged{' '}
-              <span className="t-dim"># open source</span>
-            </div>
-            {openSource.map((o) => (
-              <details key={o.repo} className="oss-repo">
-                <summary>
-                  <a href={o.url} target="_blank" rel="noopener noreferrer" className="oss-name">
-                    {o.repo}
-                  </a>
-                  <span className="oss-dots" aria-hidden="true" />
-                  <span className="oss-meta">
-                    <span className="t-fn">★{o.stars}</span> <span className="t-dim">·</span> {o.prs.length} PR
-                    {o.prs.length > 1 ? 's' : ''} merged
-                  </span>
-                </summary>
-                <ul>
-                  {o.prs.map(([n, t]) => (
-                    <li key={n}>
-                      <a href={`https://github.com/${o.repo}/pull/${n}`} target="_blank" rel="noopener noreferrer">
-                        <span className="t-dim">#{n}</span> {t}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
 
           <div className="gitlog-tags mono">
             <div>

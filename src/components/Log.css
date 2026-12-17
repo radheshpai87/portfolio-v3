@@ -116,68 +116,6 @@
   color: var(--accent);
 }
 
-.oss {
-  padding: 16px 22px 18px;
-  font-size: 13px;
-  color: var(--fg-2);
-  border-top: 1px solid var(--line);
-}
-.oss-repo {
-  margin-top: 10px;
-}
-.oss-repo summary {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  cursor: pointer;
-  list-style: none;
-}
-.oss-repo summary::-webkit-details-marker {
-  display: none;
-}
-.oss-repo summary::before {
-  content: '▸';
-  color: var(--fg-3);
-  transition: transform 0.2s;
-}
-.oss-repo[open] summary::before {
-  transform: rotate(90deg);
-}
-.oss-name {
-  color: var(--fg);
-  font-weight: 600;
-}
-.oss-name:hover {
-  color: var(--accent);
-}
-.oss-dots {
-  flex: 1;
-  min-width: 20px;
-  border-bottom: 1px dotted var(--line-2);
-}
-.oss-meta {
-  white-space: nowrap;
-  color: var(--fg-2);
-}
-.oss-repo ul {
-  list-style: none;
-  margin: 8px 0 4px 22px;
-  display: grid;
-  gap: 3px;
-}
-.oss-repo li a:hover {
-  color: var(--fg);
-}
-@media (max-width: 560px) {
-  .oss-dots {
-    display: none;
-  }
-  .oss-repo summary {
-    flex-wrap: wrap;
-    gap: 4px 10px;
-  }
-}
-
 .gitlog-tags {
   padding: 16px 22px 20px;
   font-size: 13px;
