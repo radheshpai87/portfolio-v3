@@ -1,3 +1,5 @@
+'use client';
+
 import { profile } from '../data';
 import './Footer.css';
 

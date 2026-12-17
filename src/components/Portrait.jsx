@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 import { PORTRAIT, PORTRAIT_COLS, PORTRAIT_RGB } from '../portrait';
 import { cssVar } from '../theme';

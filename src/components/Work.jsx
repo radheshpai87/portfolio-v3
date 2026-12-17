@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { projects, groups } from '../data';
 import { useInView, useTilt } from '../hooks';

@@ -11,7 +11,7 @@
   --line-2: #2c2c2c;
   --fg: #f3f3f1;
   --fg-2: #a2a29e;
-  --fg-3: #63635f;
+  --fg-3: #85857f;
   --grain-opacity: 0.04;
   color-scheme: dark;
 
@@ -27,9 +27,9 @@
   --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
   --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
 
-  --f-display: 'Martian Mono', 'JetBrains Mono', ui-monospace, monospace;
-  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --f-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-display: var(--font-martian), var(--font-jetbrains), ui-monospace, monospace;
+  --f-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --wrap: 1240px;
   --gutter: clamp(20px, 4vw, 56px);

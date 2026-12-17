@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { profile, projects, openSource } from '../data';
 import { useInView, useReducedMotion } from '../hooks';

@@ -1,3 +1,5 @@
+'use client';
+
 import { useReducedMotion } from '../hooks';
 
 // Architecture of alpine-server, drawn from what's actually running on it.

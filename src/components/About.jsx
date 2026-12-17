@@ -1,3 +1,5 @@
+'use client';
+
 import { openSource, projects } from '../data';
 import { useInView } from '../hooks';
 import SectionHead from './SectionHead';

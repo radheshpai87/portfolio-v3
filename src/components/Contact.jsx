@@ -1,15 +1,23 @@
+'use client';
+
 import { useState } from 'react';
 import { profile } from '../data';
 import { useInView } from '../hooks';
 import SectionHead from './SectionHead';
 import './Contact.css';
 
-const env = import.meta.env;
+// Next only inlines NEXT_PUBLIC_* when each one is written out in full.
+const env = {
+  NEXT_PUBLIC_EMAILJS_SERVICE_ID: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+  NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+  NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID: process.env.NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID,
+  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+};
 const EMAILJS = {
-  service: env.VITE_EMAILJS_SERVICE_ID,
-  template: env.VITE_EMAILJS_TEMPLATE_ID,
-  autoReply: env.VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID,
-  key: env.VITE_EMAILJS_PUBLIC_KEY,
+  service: env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+  template: env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+  autoReply: env.NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID,
+  key: env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
 };
 const emailjsReady = Boolean(EMAILJS.service && EMAILJS.template && EMAILJS.key);
 

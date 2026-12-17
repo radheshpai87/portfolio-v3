@@ -1,3 +1,5 @@
+'use client';
+
 import { sections } from '../data';
 import { useInView } from '../hooks';
 import './SectionHead.css';

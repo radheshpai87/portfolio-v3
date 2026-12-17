@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { homelab } from '../data';
 import { useInView } from '../hooks';
@@ -13,7 +15,7 @@ const TABS = [
 
 
 
-const STATUS_BASE = (import.meta.env.VITE_LAB_STATUS_URL || 'https://status.radhesh.me').replace(/\/$/, '');
+const STATUS_BASE = (process.env.NEXT_PUBLIC_LAB_STATUS_URL || 'https://status.radhesh.me').replace(/\/$/, '');
 const HISTORY = 60; // samples kept for the sparkline (2 min at one per 2 s)
 
 /**
