@@ -13,5 +13,5 @@ uptime, battery, container health counts). No IPs, ports or names.
    `status.radhesh.me` → `HTTP` → `localhost:3099`
 5. Check: `curl -N https://status.radhesh.me/stream`
 
-The site reads `VITE_LAB_STATUS_URL` (default `https://status.radhesh.me`) and
+The site reads `NEXT_PUBLIC_LAB_STATUS_URL` (default `https://status.radhesh.me`) and
 falls back to the saved reading in `src/data.js` when it can't connect.

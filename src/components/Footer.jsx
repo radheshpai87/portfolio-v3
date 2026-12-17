@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
         <div className="foot-row foot-row--small mono">
           <span>
-            © {year} {profile.name} · built from scratch with React + Vite
+            © {year} {profile.name} · built from scratch with Next.js, self-hosted
           </span>
           <span>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="foot-link">
