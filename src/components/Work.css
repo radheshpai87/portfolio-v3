@@ -561,3 +561,76 @@ a.fx-shot:focus-visible .fx-shot-open {
     margin-top: 20px;
   }
 }
+
+/* Always show the whole screenshot; a blurred copy fills whatever is left over. */
+.fx-shot-img::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  background: var(--shot) center / cover no-repeat;
+  filter: blur(22px) brightness(0.45);
+}
+.fx-shot-img > img {
+  position: relative;
+  object-fit: contain;
+  object-position: center;
+}
+@media (min-width: 961px) and (min-height: 600px) {
+  .fx-shot-img > img {
+    position: absolute;
+  }
+}
+
+/* ── Desktop: compact text so the screenshot gets the room ─ */
+@media (min-width: 961px) and (min-height: 600px) {
+  .fx {
+    height: clamp(620px, calc(100svh - 150px), 960px);
+  }
+  .fx-view {
+    padding: 22px 28px;
+  }
+  .fx-title {
+    margin-top: 8px;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+  }
+  .fx-sig,
+  .fx-award,
+  .fx-prod {
+    margin-top: 6px;
+  }
+  .fx-shot {
+    margin-top: 14px;
+    min-height: 240px;
+  }
+  .fx-body {
+    display: block;
+    margin-top: 14px;
+  }
+  .fx-imports {
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+  }
+  .fx-imports-head {
+    display: none;
+  }
+  .fx-imports ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fx-imports li {
+    padding: 1px 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 5px;
+  }
+  .fx-imports li .t-kw {
+    display: none;
+  }
+  .fx-actions {
+    margin-top: 14px;
+  }
+  .fx-actions .btn {
+    padding-block: 9px;
+  }
+}

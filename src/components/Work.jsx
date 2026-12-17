@@ -92,7 +92,7 @@ function Detail({ p }) {
           </span>
           <span className="fx-shot-url">{(p.live || p.github || (p.id === 'pwm' ? 'tty1 · illustrative session' : `~/projects/${p.sym}`)).replace(/^https?:\/\//, '')}</span>
         </div>
-        <div className="fx-shot-img">
+        <div className="fx-shot-img" style={p.image ? { '--shot': `url(${p.image})` } : undefined}>
           {p.image ? (
             <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" decoding="async" />
           ) : p.id === 'pwm' ? (
