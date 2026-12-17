@@ -1,6 +1,5 @@
 import Hero from '../components/Hero';
 import Drift from '../components/Drift';
-import Assets from '../components/Assets';
 import Footer from '../components/Footer';
 import ProjectIndex from './ProjectIndex';
 
@@ -9,7 +8,6 @@ export default function Page() {
   return (
     <>
       <Drift />
-      <Assets />
       <main>
         <Hero />
       </main>
