@@ -1,144 +1,76 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { homelab } from '../data';
+import { homelab, gear } from '../data';
 import { useInView } from '../hooks';
 import SectionHead from './SectionHead';
-import LabDiagram from './LabDiagram';
 import './Homelab.css';
 
-const TABS = [
-  ['request', 'request'],
-  ['live', 'live stats'],
-  ['backup', 'backup'],
-];
-
-
-
 const STATUS_BASE = (process.env.NEXT_PUBLIC_LAB_STATUS_URL || 'https://status.radhesh.me').replace(/\/$/, '');
-const HISTORY = 60; // samples kept for the sparkline (2 min at one per 2 s)
+const HISTORY = 60; // two minutes at one sample every 2 s
 
 /**
  * Streams the server's metrics while `on` (section on screen, tab visible).
- * Returns { now, history } once connected, or null (then we show the saved reading).
+ * Returns the recent samples, or an empty list (then we show the saved reading).
  */
 function useLabStream(on) {
-  const [state, setState] = useState(null);
+  const [samples, setSamples] = useState([]);
   useEffect(() => {
     if (!on || typeof EventSource === 'undefined') return;
     const es = new EventSource(`${STATUS_BASE}/stream`);
     es.onmessage = (e) => {
       try {
-        const now = JSON.parse(e.data);
-        setState((s) => ({
-          now,
-          history: [...(s?.history ?? []), now.cpu_pct].filter((v) => v != null).slice(-HISTORY),
-        }));
+        const sample = JSON.parse(e.data);
+        setSamples((s) => [...s, sample].slice(-HISTORY));
       } catch {
         /* ignore a bad frame */
       }
     };
     es.onerror = () => {
-      if (es.readyState === EventSource.CLOSED) setState(null);
+      if (es.readyState === EventSource.CLOSED) setSamples([]);
     };
     return () => es.close();
   }, [on]);
-  return state;
+  return samples;
 }
 
 function useVisible() {
-  const [v, setV] = useState(() => typeof document === 'undefined' || !document.hidden);
+  const [v, setV] = useState(true);
   useEffect(() => {
     const f = () => setV(!document.hidden);
+    f();
     document.addEventListener('visibilitychange', f);
     return () => document.removeEventListener('visibilitychange', f);
   }, []);
   return v;
 }
 
-const bytes = (n) => (n == null ? '–' : n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB/s` : `${Math.round(n / 1024)} KB/s`);
+const speed = (n) => (n == null ? '–' : n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB/s` : `${Math.round(n / 1024)} KB/s`);
+const uptime = (s) => (s >= 86400 ? `${Math.floor(s / 86400)} days` : `${Math.floor(s / 3600)} hours`);
 
-function Bar({ pct }) {
+/** Filled line chart of the recent samples; newest at the right edge. */
+function Chart({ values, floor }) {
+  const v = values.filter((x) => x != null);
+  if (v.length < 2) return <svg className="stat-chart" viewBox="0 0 100 32" aria-hidden="true" />;
+  const max = Math.max(floor, ...v) * 1.15;
+  const pts = v.map((y, i) => `${(i / (v.length - 1)) * 100},${32 - (y / max) * 30}`);
   return (
-    <span className="gauge" aria-hidden="true">
-      <i style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
-    </span>
-  );
-}
-
-function Spark({ data }) {
-  if (data.length < 2) return <svg className="spark" viewBox="0 0 60 16" />;
-  const max = Math.max(25, ...data);
-  const pts = data.map((v, i) => `${60 - ((data.length - 1 - i) / (HISTORY - 1)) * 60},${16 - (v / max) * 15}`).join(' ');
-  return (
-    <svg className="spark" viewBox="0 0 60 16" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points={pts} />
+    <svg className="stat-chart" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points={`0,32 ${pts.join(' ')} 100,32`} />
+      <polyline points={pts.join(' ')} />
     </svg>
   );
 }
 
-/** htop-ish live readout; falls back to the saved one-line reading. */
-function Live({ live }) {
-  if (!live) return null;
-  const n = live.now;
-  const memPct = (n.mem_used_kb / n.mem_total_kb) * 100;
+function Stat({ label, value, unit, children }) {
   return (
-    <div className="live" aria-live="off">
-      <div className="live-row">
-        <span className="t-dim">cpu</span>
-        <Bar pct={n.cpu_pct ?? 0} />
-        <span className="live-num">{n.cpu_pct == null ? '–' : `${n.cpu_pct.toFixed(0)}%`}</span>
-        <Spark data={live.history} />
-      </div>
-      <div className="live-row">
-        <span className="t-dim">mem</span>
-        <Bar pct={memPct} />
-        <span className="live-num">
-          {(n.mem_used_kb / 1048576).toFixed(1)} / {(n.mem_total_kb / 1048576).toFixed(1)} GB
-        </span>
-      </div>
-      <p className="live-meta">
-        {n.cpu_temp_c != null && <span>{n.cpu_temp_c}°C</span>}
-        <span>load {n.load}</span>
-        <span>
-          ↓ {bytes(n.rx_bps)} ↑ {bytes(n.tx_bps)}
-        </span>
-        {n.on_battery && <span className="t-kw">on battery</span>}
-      </p>
-    </div>
-  );
-}
-
-const days = (s) => {
-  const d = Math.floor(s / 86400);
-  return d >= 1 ? `${d} day${d > 1 ? 's' : ''}` : `${Math.floor(s / 3600)} h`;
-};
-
-const MOUNTAIN = [
-  '        /\\',
-  '   /\\  /  \\    /\\',
-  '  /  \\/    \\  /  \\',
-  ' /    \\     \\/    \\',
-].join('\n');
-
-/** The server's architecture; pick a journey and watch it travel. */
-function Trace() {
-  const [path, setPath] = useState('request');
-  return (
-    <div className="trace mono">
-      <div className="trace-head">
-        <span>
-          <span className="t-fn">$</span> trace <span className="t-dim">--path</span>
-        </span>
-        <div className="trace-tabs" role="group" aria-label="Choose a journey">
-          {TABS.map(([p, label]) => (
-            <button key={p} className={p === path ? 'is-on' : ''} aria-pressed={p === path} onClick={() => setPath(p)}>
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <LabDiagram path={path} />
+    <div className="stat">
+      <span className="stat-label">{label}</span>
+      <span className="stat-value">
+        {value}
+        {unit && <small>{unit}</small>}
+      </span>
+      {children}
     </div>
   );
 }
@@ -146,52 +78,72 @@ function Trace() {
 export default function Homelab() {
   const [ref, inView] = useInView({ threshold: 0.1 });
   const visible = useVisible();
-  const live = useLabStream(inView && visible);
-  const n = live?.now;
-  const reading = n ? `up ${days(n.uptime_s)}` : homelab.snapshot;
-  const containers =
-    n?.containers != null ? `${n.healthy}/${n.containers} containers healthy` : `${homelab.containers} containers, all healthy`;
+  const samples = useLabStream(inView && visible);
+  const live = samples.length > 0;
+  const n = live ? samples[samples.length - 1] : homelab.saved;
+  const total = n.containers ?? homelab.saved.containers;
+  const healthy = n.healthy ?? total;
 
   return (
     <section id="lab" className="section lab">
       <div className="wrap">
-        <SectionHead
-          id="lab"
-          title="the laptop in the corner"
-          kicker="My client projects run on a 2012 MacBook Pro with the lid closed."
-        />
+        <SectionHead id="lab" title="the laptop in the corner" kicker="My client work runs on it. Lid closed." />
 
-        <div ref={ref} className={`lab-grid reveal ${inView ? 'in' : ''}`}>
-          <div className="motd mono">
-            <pre className="motd-art" aria-hidden="true">
-              {MOUNTAIN}
-            </pre>
-            <p className="motd-hi">
-              <span className="t-fn">{homelab.host}</span> <span className="t-dim">· {reading}</span>
-              <span className={`motd-live ${live ? 'is-live' : ''}`} title={n ? 'streaming from the server, every 2 s' : 'last saved reading'}>
-                {live ? '● live' : 'saved'}
+        <div ref={ref} className={`box mono reveal ${inView ? 'in' : ''}`}>
+          <p className="box-head">
+            <span className="t-fn">{homelab.host}</span>
+            <span className={`box-live ${live ? 'is-live' : ''}`}>{live ? '● live' : 'last reading'}</span>
+            {live && <span className="t-dim">up {uptime(n.uptime_s)}</span>}
+          </p>
+
+          <div className="stats">
+            <Stat label="cpu" value={Math.round(n.cpu_pct ?? 0)} unit="%">
+              <Chart values={samples.map((s) => s.cpu_pct)} floor={20} />
+            </Stat>
+            <Stat label="memory" value={(n.mem_used_kb / 1048576).toFixed(1)} unit={` / ${(n.mem_total_kb / 1048576).toFixed(1)} GB`}>
+              <span className="stat-meter" aria-hidden="true">
+                <i style={{ width: `${(n.mem_used_kb / n.mem_total_kb) * 100}%` }} />
               </span>
-            </p>
-
-            <Live live={live} />
-
-            <dl className="motd-specs">
-              {homelab.specs.map(([k, v]) => (
-                <div key={k}>
-                  <dt className="t-dim">{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <p className="motd-apps">
-              <i aria-hidden="true" />
-              {containers}
-            </p>
+            </Stat>
+            <Stat label="temperature" value={n.cpu_temp_c ?? '–'} unit="°C">
+              <Chart values={samples.map((s) => s.cpu_temp_c)} floor={60} />
+            </Stat>
+            <Stat label="network" value={speed((n.rx_bps ?? 0) + (n.tx_bps ?? 0))}>
+              <Chart values={samples.map((s) => (s.rx_bps ?? 0) + (s.tx_bps ?? 0))} floor={20000} />
+            </Stat>
           </div>
 
-          <Trace />
+          <div className="route" role="img" aria-label="Visitors reach Cloudflare; the laptop dials out to it, so no ports are open.">
+            <span className="route-node">you</span>
+            <span className="route-wire" aria-hidden="true" />
+            <span className="route-node">cloudflare</span>
+            <span className="route-wire is-tunnel" aria-hidden="true">
+              <em>no open ports</em>
+            </span>
+            <div className="route-box">
+              <div className="cubes" aria-hidden="true">
+                {Array.from({ length: total }, (_, i) => (
+                  <i key={i} className={i < healthy ? 'is-up' : ''} style={{ '--i': i }} />
+                ))}
+              </div>
+              <span>
+                {healthy}/{total} containers up
+              </span>
+            </div>
+          </div>
+
+          <p className="box-specs">{homelab.specs.join('  ·  ')}</p>
         </div>
+
+        <ul className="gear mono" aria-label="What I use">
+          {gear.map((g) => (
+            <li key={g.name}>
+              <span className="stat-label">{g.label}</span>
+              <strong>{g.name}</strong>
+              <span className="gear-specs">{g.specs.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

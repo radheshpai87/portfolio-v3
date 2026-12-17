@@ -799,20 +799,20 @@ export const commits = [
 // The homelab, read off the machine itself (17 Dec 2026).
 export const homelab = {
   host: 'alpine-server',
-  os: 'Alpine Linux 3.24',
-  specs: [
-    ['machine', 'MacBook Pro 2012, lid closed'],
-    ['cpu', 'i7-3720QM · 4c / 8t'],
-    ['memory', '8 GB'],
-    ['disk', '512 GB SSD · 10% used'],
-    ['os', 'Alpine 3.24 · Docker'],
-    ['power', 'its own battery is the UPS'],
-    ['network', 'Cloudflare Tunnel · Tailscale'],
-  ],
-  // one reading, not live
-  snapshot: 'up 25 days · load 0.15 · 66°C',
-  containers: 18,
+  specs: ['MacBook Pro 2012', 'i7, 4 cores / 8 threads', '8 GB', '512 GB SSD', 'Alpine Linux', 'Docker'],
+  // shown only when the live stream can't be reached
+  saved: { cpu_pct: 2, mem_used_kb: 2202000, mem_total_kb: 8039760, cpu_temp_c: 65, rx_bps: 3000, tx_bps: 1500, containers: 18, healthy: 18 },
 };
+
+// The two machines I carry around.
+export const gear = [
+  {
+    label: 'daily driver',
+    name: 'ASUS ROG Zephyrus G16',
+    specs: ['i7-13620H', 'RTX 4060', '32 GB', '512 GB SSD', 'Omarchy (Arch) + Hyprland'],
+  },
+  { label: 'phone', name: 'Samsung Galaxy S23 Ultra', specs: ['Snapdragon 8 Gen 2', '6.8" AMOLED', '200 MP camera'] },
+];
 
 // Open-source work, shown as `gh pr list` in the log section.
 export const openSource = [

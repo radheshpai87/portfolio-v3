@@ -48,9 +48,9 @@ A real multi-branch graph: `main`, `yentech`, `hackathons`, `open-source`. Click
 <td width="50%" valign="top">
 
 ### `ssh radz@alpine-server`
-Live CPU, memory and network from my own server, with an animated architecture diagram.
+Live CPU, memory, temperature and network from my own server, plus the machines I carry.
 
-<img src="docs/screenshots/homelab.webp" alt="Homelab: live metrics and architecture diagram">
+<img src="docs/screenshots/homelab.webp" alt="Homelab: live server metrics and my hardware">
 </td>
 </tr>
 </table>
@@ -150,7 +150,7 @@ Groups: `flagship`, `flz`, `builds`, `campus`, `early`. For git log rows, give e
 ```
 src/
   app/            layout (metadata, fonts, JSON-LD), page, robots, sitemap, project index
-  components/     Hero, Work, About, Stack, Log, Homelab, LabDiagram, Contact, Footer, Portrait
+  components/     Hero, Work, About, Stack, Log, Homelab, Contact, Footer, Portrait
   data.js         all content
   portrait.js     the dot-matrix portrait
 ops/lab-status/   live metrics server for the homelab
