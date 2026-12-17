@@ -80,6 +80,7 @@ export const projects = [
     github: 'https://github.com/radheshpai87/tandemrun',
     live: null,
     links: [['npm package', 'https://www.npmjs.com/package/tandemrun']],
+    npm: 'tandemrun', // weekly downloads are read live from npm
   },
   {
     id: 'checkdk',

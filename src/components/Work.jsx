@@ -44,6 +44,36 @@ function Placeholder({ p }) {
   );
 }
 
+// One request per package per visit, shared by every time the project is opened.
+const downloads = new Map();
+
+function WeeklyDownloads({ pkg }) {
+  const [count, setCount] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    if (!downloads.has(pkg)) {
+      downloads.set(
+        pkg,
+        fetch(`https://api.npmjs.org/downloads/point/last-week/${pkg}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((j) => j?.downloads ?? null)
+          .catch(() => null)
+      );
+    }
+    downloads.get(pkg).then((n) => alive && setCount(n));
+    return () => {
+      alive = false;
+    };
+  }, [pkg]);
+
+  if (count == null) return null;
+  return (
+    <p className="fx-npm mono">
+      <span aria-hidden="true">↓</span> <strong>{count.toLocaleString('en-IN')}</strong> weekly downloads on npm
+    </p>
+  );
+}
+
 function Detail({ p }) {
   const href = p.live || p.github;
   const Shot = href ? 'a' : 'div';
@@ -57,6 +87,7 @@ function Detail({ p }) {
       </p>
 
       <h3 className="fx-title">{p.title}</h3>
+      {p.npm && <WeeklyDownloads pkg={p.npm} />}
       {p.production && (
         <p className="fx-prod mono">
           <span className="fx-prod-dot" aria-hidden="true" /> in production ·{' '}
