@@ -55,6 +55,15 @@ function Detail({ p }) {
       </p>
 
       <h3 className="fx-title">{p.title}</h3>
+      {p.production && (
+        <p className="fx-prod mono">
+          <span className="fx-prod-dot" aria-hidden="true" /> in production ·{' '}
+          <a href={p.production.href} target="_blank" rel="noopener noreferrer">
+            {p.production.label} <span aria-hidden="true">↗</span>
+          </a>{' '}
+          <span className="t-dim">· {p.production.note}</span>
+        </p>
+      )}
       {(p.award || p.event) && (
         <p className={`fx-award mono ${p.award ? 'is-win' : ''}`}>
           <span aria-hidden="true">{p.award ? '★' : '◆'}</span> {p.award || p.event}
@@ -254,7 +263,14 @@ export default function Work({ selected, onSelect }) {
                         </span>
                       )}
                     </span>
-                    <span className="fx-name">{x.title}</span>
+                    <span className="fx-name">
+                      {x.title}
+                      {x.production && (
+                        <span className="fx-live" title={`in production at ${x.production.label}`}>
+                          {' '}● live
+                        </span>
+                      )}
+                    </span>
                   </button>
                 </li>
               ))}
