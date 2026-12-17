@@ -93,6 +93,12 @@ docker compose up -d --build     # http://localhost:3020
 
 A multi-stage build into Next's standalone output, running as a non-root user on a read-only filesystem.
 
+On the server, `ops/setup-env.sh` asks for each value, writes `.env` (owner-only) and rebuilds:
+
+```bash
+ssh -t alpine-server /opt/apps/portfolio-v3/ops/setup-env.sh
+```
+
 ### Environment
 
 All optional. `NEXT_PUBLIC_*` values are compiled into the browser bundle, so **rebuild after changing them**.
@@ -116,7 +122,7 @@ Without the EmailJS values the form opens the visitor's mail app instead.
    subject `[portfolio] {{subject}}`, and a body using `{{name}} {{email}} {{time}} {{message}}`.
    Copy the **Template ID**.
 4. **Account → General**: copy the **Public Key**.
-5. Put the three values in `.env` and rebuild.
+5. Run `ops/setup-env.sh` (or put the three values in `.env` and rebuild).
 
 The form header shows **● smtp ready** once it is configured. It also validates input and has a hidden
 honeypot field against spam bots.
@@ -148,6 +154,7 @@ src/
   data.js         all content
   portrait.js     the dot-matrix portrait
 ops/lab-status/   live metrics server for the homelab
+ops/setup-env.sh  interactive .env setup + rebuild
 docs/             screenshots
 ```
 
