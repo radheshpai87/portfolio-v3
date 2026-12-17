@@ -1,0 +1,16 @@
+# Bound to localhost; publish it through Cloudflare Tunnel (e.g. radhesh.me → http://localhost:3020).
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        VITE_EMAILJS_SERVICE_ID: ${VITE_EMAILJS_SERVICE_ID:-}
+        VITE_EMAILJS_TEMPLATE_ID: ${VITE_EMAILJS_TEMPLATE_ID:-}
+        VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID: ${VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID:-}
+        VITE_EMAILJS_PUBLIC_KEY: ${VITE_EMAILJS_PUBLIC_KEY:-}
+        VITE_LAB_STATUS_URL: ${VITE_LAB_STATUS_URL:-}
+    image: portfolio-v3:latest
+    container_name: portfolio_v3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3020:80"

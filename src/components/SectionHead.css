@@ -1,0 +1,47 @@
+.sh {
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+.sh.in {
+  opacity: 1;
+  transform: none;
+}
+
+.sh-label {
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--fg-3);
+}
+.sh-n {
+  color: var(--accent);
+}
+
+.sh-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  flex-wrap: wrap;
+}
+
+.sh-title {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-transform: lowercase;
+}
+
+.sh-kicker {
+  max-width: 38ch;
+  color: var(--fg-2);
+  font-size: 15.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}

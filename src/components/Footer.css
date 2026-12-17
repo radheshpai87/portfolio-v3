@@ -1,0 +1,81 @@
+.foot {
+  position: relative;
+  margin-top: clamp(60px, 8vw, 110px);
+  padding-bottom: 28px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.foot-mark {
+  margin: clamp(28px, 4vw, 48px) 0 clamp(18px, 2.4vw, 28px) -0.04em;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112.5;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-2);
+  user-select: none;
+  white-space: nowrap;
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.foot:hover .foot-mark {
+  -webkit-text-stroke-color: var(--fg-3);
+}
+
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--fg-2);
+  border-top: 1px solid var(--line);
+}
+.foot-row--small {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+.foot-keys {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.foot-link {
+  font-family: var(--f-mono);
+  font-size: inherit;
+  color: var(--fg-2);
+  border-bottom: 1px dashed var(--line-2);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.foot-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.blame {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 76ch;
+  margin-bottom: 22px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+.blame-sw {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  background: var(--accent);
+}
+.blame-msg {
+  display: block;
+  color: var(--fg-3);
+}

@@ -1,0 +1,479 @@
+.gitlog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-2) 80%, transparent);
+  overflow: hidden;
+}
+.gitlog-cmd {
+  padding: 14px 22px;
+  font-size: 13px;
+  color: var(--fg-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.gitlog-rows {
+  list-style: none;
+  padding: 18px 22px 10px 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 18px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+  transition-delay: var(--d);
+}
+.gitlog.in .row {
+  opacity: 1;
+  transform: none;
+}
+
+/* graph column */
+.g {
+  position: relative;
+  min-height: 52px;
+}
+.g-line {
+  position: absolute;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--lc, var(--accent));
+  opacity: 0.75;
+}
+.g-curve {
+  position: absolute;
+  left: 0;
+  overflow: visible;
+}
+.g-curve path {
+  fill: none;
+  stroke: var(--lc, var(--cool));
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.row-main {
+  min-width: 0;
+  padding: 10px 0 22px;
+}
+.row-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 13.5px;
+}
+.row-hash {
+  color: var(--accent);
+}
+.row-ref {
+  padding: 0 7px;
+  font-size: 11.5px;
+  color: #000;
+  background: var(--lc, var(--accent));
+  border-radius: 4px;
+}
+.row-type {
+  color: var(--fg-3);
+}
+.row-type--feat,
+.row-type--init {
+  color: var(--ok);
+}
+.row-type--merge {
+  color: var(--cool);
+}
+.row-type--release {
+  color: var(--hot);
+}
+.row-msg {
+  color: var(--fg);
+}
+.row-pr {
+  border-bottom: 1px dashed var(--line-2);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.row-pr:hover {
+  color: var(--cool);
+  border-color: var(--cool);
+}
+.row-body {
+  max-width: 64ch;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+
+.row-type--win {
+  color: var(--accent);
+}
+
+.oss {
+  padding: 16px 22px 18px;
+  font-size: 13px;
+  color: var(--fg-2);
+  border-top: 1px solid var(--line);
+}
+.oss-repo {
+  margin-top: 10px;
+}
+.oss-repo summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.oss-repo summary::-webkit-details-marker {
+  display: none;
+}
+.oss-repo summary::before {
+  content: '▸';
+  color: var(--fg-3);
+  transition: transform 0.2s;
+}
+.oss-repo[open] summary::before {
+  transform: rotate(90deg);
+}
+.oss-name {
+  color: var(--fg);
+  font-weight: 600;
+}
+.oss-name:hover {
+  color: var(--accent);
+}
+.oss-dots {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 1px dotted var(--line-2);
+}
+.oss-meta {
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+.oss-repo ul {
+  list-style: none;
+  margin: 8px 0 4px 22px;
+  display: grid;
+  gap: 3px;
+}
+.oss-repo li a:hover {
+  color: var(--fg);
+}
+@media (max-width: 560px) {
+  .oss-dots {
+    display: none;
+  }
+  .oss-repo summary {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+}
+
+.gitlog-tags {
+  padding: 16px 22px 20px;
+  font-size: 13px;
+  color: var(--fg-2);
+  border-top: 1px solid var(--line);
+}
+.gitlog-tags ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.gitlog-tags li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  color: var(--fg);
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+}
+.tag-ico {
+  color: var(--accent);
+  font-size: 10px;
+}
+
+@media (max-width: 640px) {
+  .gitlog-rows {
+    padding: 14px 14px 6px 8px;
+  }
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 10px;
+  }
+  .g {
+    grid-row: 1 / span 2;
+  }
+  .row-main {
+    padding-bottom: 6px;
+  }
+}
+
+/* ── Photos on hover ──────────────────────────────────── */
+
+.row--photos {
+  cursor: zoom-in;
+  border-radius: 8px;
+  transition: background-color 0.25s;
+}
+.row--photos.is-hot,
+.row--photos:focus-visible {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.row-cam {
+  margin-left: 8px;
+  padding: 1px 7px;
+  font-size: 11px;
+  color: var(--fg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.row--photos.is-hot .row-cam {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.pstack {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+}
+.pstack img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+  border: 6px solid #111;
+  border-bottom-width: 22px;
+  border-radius: 4px;
+  box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.85);
+  transform-origin: 50% 100%;
+  rotate: calc((var(--i) - (var(--n) - 1) / 2) * 7deg);
+  translate: calc(var(--i) * 14px) calc(var(--i) * 6px);
+  animation: pstack-in 0.38s var(--ease) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+@keyframes pstack-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    rotate: 0deg;
+    translate: 0 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pstack img {
+    animation: none;
+  }
+}
+
+.row-type--event,
+.row-type--talk,
+.row-type--build {
+  color: var(--fg-2);
+}
+
+.gitlog-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-left: 18px;
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .gitlog-legend {
+    display: flex;
+    margin: 8px 0 0;
+  }
+}
+
+/* ── Compact rows (redesign) ──────────────────────────── */
+
+.gitlog-rows {
+  padding: 14px 22px 8px 12px;
+}
+.row {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 14px;
+  border-radius: 8px;
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease),
+    background-color 0.25s;
+}
+.row-main {
+  padding: 8px 10px 16px 0;
+}
+.row-line {
+  gap: 2px 9px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.row-hash {
+  color: var(--lc);
+  opacity: 0.9;
+}
+.row-ref {
+  background: var(--lc);
+  color: #000;
+  font-weight: 600;
+}
+.row-type {
+  color: var(--fg-3);
+}
+.row-type--win {
+  color: #ffd36b;
+}
+.row-msg {
+  color: var(--fg);
+  font-weight: 500;
+}
+.row-date {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--fg-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.row-body {
+  max-width: 72ch;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg-3);
+}
+.row:hover .row-body {
+  color: var(--fg-2);
+}
+
+/* graph: lighter strokes */
+.g-line {
+  width: 1.5px;
+  margin-left: -0.75px;
+  opacity: 0.6;
+}
+.g-curve path {
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+.g-node {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lc, var(--accent));
+  box-shadow: 0 0 0 3px #070707; /* a small gap so the line doesn't touch the dot */
+}
+.g-node--br {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  background: var(--lc);
+}
+.g-node--merge {
+  width: 12px;
+  height: 12px;
+}
+.g-node--head {
+  width: 12px;
+  height: 12px;
+  box-shadow:
+    0 0 0 3px #070707,
+    0 0 0 6px var(--accent-soft);
+}
+.g {
+  min-height: 40px;
+}
+
+/* year dividers */
+.yr {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: center;
+  height: 34px;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.gitlog.in .yr {
+  opacity: 1;
+}
+.yr .g {
+  height: 100%;
+  min-height: 0;
+}
+.yr-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--fg-3);
+}
+.yr-label::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--line-2);
+}
+
+/* branch focus */
+.row.is-dim .row-main {
+  opacity: 0.22;
+  transition: opacity 0.3s;
+}
+.gitlog-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font: inherit;
+  color: var(--fg-2);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.gitlog-legend button:hover,
+.gitlog-legend button.is-on {
+  color: var(--fg);
+  border-color: var(--lc);
+}
+.gitlog-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lc);
+}
+
+@media (max-width: 640px) {
+  .row,
+  .yr {
+    gap: 0 10px;
+  }
+  .row-date {
+    margin-left: 0;
+    padding-left: 0;
+    width: 100%;
+  }
+  .row-body {
+    font-size: 13.5px;
+  }
+}
