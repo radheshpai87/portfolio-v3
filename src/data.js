@@ -148,8 +148,8 @@ export const projects = [
   {
     id: 'pos',
     group: 'flz',
-    sym: 'counter_engine',
-    title: 'CounterEngine',
+    sym: 'pos_engine',
+    title: 'CounterEngine POS',
     ret: 'bill_t',
     params: 'cart_t *cart',
     year: 2026,
