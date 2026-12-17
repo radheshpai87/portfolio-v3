@@ -1,101 +1,62 @@
 'use client';
 
-import { useReducedMotion } from '../hooks';
-
-// Architecture of alpine-server, drawn from what's actually running on it.
-// Coordinates are in a 560 × 430 viewBox.
-const N = {
-  visitor: { x: 20, y: 20, w: 110, h: 36, t: 'visitor' },
-  cf: { x: 225, y: 20, w: 110, h: 36, t: 'cloudflare' },
-  me: { x: 425, y: 20, w: 110, h: 36, t: 'my laptop' },
-  cfd: { x: 205, y: 120, w: 150, h: 34, t: 'cloudflared' },
-  ts: { x: 420, y: 120, w: 120, h: 34, t: 'tailscale' },
-  lab: { x: 25, y: 200, w: 105, h: 46, t: 'lab_status', s: 'live stats' },
-  apps: { x: 150, y: 200, w: 260, h: 46, t: '8 apps in docker', s: 'naksha · restro · pos · clinic×2 · realty · flz' },
-  beszel: { x: 25, y: 290, w: 105, h: 34, t: 'beszel' },
-  pg: { x: 150, y: 290, w: 260, h: 34, t: 'postgres ×4' },
-  bk: { x: 150, y: 365, w: 260, h: 34, t: '/opt/backups', s: 'nightly · encrypted' },
-};
-
-// Wires (always drawn, dim).
-const EDGES = [
-  'M130 38 H225',
-  'M280 56 V120',
-  'M280 154 V200',
-  'M280 246 V290',
-  'M280 324 V365',
-  'M480 120 V56',
-  'M410 382 H480 V154',
-  'M77 200 V137 H205',
-  'M170 246 V268 H77 V290',
-];
-
-// Journeys: the route the dot travels, and which boxes light up.
-const PATHS = {
-  request: {
-    d: 'M75 38 H280 V307',
-    nodes: ['visitor', 'cf', 'cfd', 'apps', 'pg'],
-    say: 'visitor → cloudflare → tunnel (dialled out, nothing dials in) → app → its database',
-  },
-  live: {
-    d: 'M77 223 V137 H280 V38 H75',
-    nodes: ['lab', 'cfd', 'cf', 'visitor'],
-    say: 'the numbers above: sampled every 2 s, streamed out through the same tunnel',
-  },
-  backup: {
-    d: 'M280 307 V382 H480 V38',
-    nodes: ['pg', 'bk', 'ts', 'me'],
-    say: 'databases → nightly encrypted dump → pulled to my laptop over tailscale',
-  },
+// What runs on alpine-server, read from `docker ps` and the tunnel's routes.
+const SAY = {
+  request: 'A visitor reaches Cloudflare, which hands the request down a tunnel the server dialled out. Nothing dials in.',
+  live: 'lab_status reads the machine every 2 seconds and streams the numbers above through the same tunnel.',
+  backup: 'Databases are dumped on a schedule, and I pull copies to my laptop over Tailscale.',
 };
 
 export default function LabDiagram({ path }) {
-  const reduced = useReducedMotion();
-  const p = PATHS[path];
-  const lit = new Set(p.nodes);
+  const on = (...paths) => (paths.includes(path) ? 'is-lit' : '');
 
   return (
-    <figure className="dia">
-      <svg viewBox="0 0 560 430" role="img" aria-label={`Architecture of alpine-server. ${p.say}`}>
-        {/* the machine itself */}
-        <rect className="dia-box-host" x="10" y="96" width="540" height="322" rx="10" />
-        <text className="dia-host" x="24" y="112">
-          alpine-server · MacBook Pro 2012 · Alpine 3.24
-        </text>
+    <figure className={`arch arch--${path}`}>
+      <div className="arch-edge">
+        <div className={`arch-node ${on('request', 'live')}`}>visitor</div>
+        <span className={`arch-wire ${on('request', 'live')}`} aria-hidden="true" />
+        <div className={`arch-node ${on('request', 'live')}`}>cloudflare</div>
+        <span className={`arch-wire ${on('request', 'live')}`} aria-hidden="true" />
+        <div className={`arch-node ${on('request', 'live')}`}>
+          tunnel <small>outbound only</small>
+        </div>
+      </div>
 
-        {EDGES.map((d) => (
-          <path key={d} className="dia-edge" d={d} />
-        ))}
-        <path key={path} className="dia-route" d={p.d} />
+      <span className={`arch-drop ${on('request', 'live')}`} aria-hidden="true" />
 
-        {Object.entries(N).map(([id, n]) => (
-          <g key={id} className={`dia-node ${lit.has(id) ? 'is-lit' : ''}`}>
-            <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="6" />
-            <text x={n.x + n.w / 2} y={n.y + (n.s ? n.h / 2 - 3 : n.h / 2 + 4)} textAnchor="middle">
-              {n.t}
-            </text>
-            {n.s && (
-              <text className="dia-sub" x={n.x + n.w / 2} y={n.y + n.h / 2 + 12} textAnchor="middle">
-                {n.s}
-              </text>
-            )}
-          </g>
-        ))}
+      <div className="arch-host">
+        <p className="arch-title">
+          alpine-server <span>· MacBook Pro 2012 · Alpine Linux · Docker</span>
+        </p>
+        <div className={`arch-node arch-bus ${on('request', 'live')}`}>cloudflared routes each hostname to its app</div>
 
-        <text className="dia-label" x="290" y="92">
-          tunnel
-        </text>
-        <text className="dia-label" x="490" y="92">
-          admin
-        </text>
+        <div className="arch-apps">
+          <div className={`arch-node ${on('request')}`}>
+            web apps <small>one container each, or a small stack · Next.js behind the tunnel</small>
+          </div>
+          <span className={`arch-wire ${on('request')}`} aria-hidden="true" />
+          <div className={`arch-node ${on('request', 'backup')}`}>
+            databases <small>PostgreSQL per app, SQLite for the POS</small>
+          </div>
+        </div>
 
-        {!reduced && (
-          <circle key={'dot' + path} className="dia-dot" r="5">
-            <animateMotion dur="2.6s" repeatCount="indefinite" path={p.d} rotate="auto" />
-          </circle>
-        )}
-      </svg>
-      <figcaption className="dia-say">{p.say}</figcaption>
+        <ul className="arch-ops">
+          <li className={`arch-node ${on('live')}`}>
+            lab_status <small>live stats · status.radhesh.me</small>
+          </li>
+          <li className="arch-node">
+            beszel + agent <small>history and alerts</small>
+          </li>
+          <li className={`arch-node ${on('backup')}`}>
+            backups <small>nightly database dumps</small>
+          </li>
+          <li className={`arch-node ${on('backup')}`}>
+            tailscale <small>private admin, SSH only</small>
+          </li>
+        </ul>
+      </div>
+
+      <figcaption className="arch-say">{SAY[path]}</figcaption>
     </figure>
   );
 }

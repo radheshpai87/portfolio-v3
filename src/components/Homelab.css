@@ -1,6 +1,6 @@
 .lab-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
@@ -226,21 +226,6 @@
   gap: 6px 8px;
   margin-top: 16px;
 }
-.motd-app {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 9px;
-  border: 1px solid var(--line-2);
-  border-radius: 5px;
-  color: var(--fg);
-}
-.motd-app i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #3fd17a; /* healthy */
-}
 .hop {
   padding-bottom: 14px;
 }
@@ -321,84 +306,174 @@
   }
 }
 
-/* ── architecture diagram ─────────────────────────────── */
-.dia {
-  margin: 14px 0 0;
-}
-.dia svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  font-family: var(--f-mono);
-}
-.dia-box-host {
-  fill: none;
-  stroke: var(--line-2);
-  stroke-dasharray: 4 4;
-}
-.dia-host {
-  font-size: 11px;
-  fill: var(--fg-3);
-  letter-spacing: 0.04em;
-}
-.dia-edge {
-  fill: none;
-  stroke: var(--line-2);
-  stroke-width: 1.5;
-}
-.dia-route {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
-  animation: dia-draw 1.1s var(--ease) forwards;
-}
-@keyframes dia-draw {
-  to {
-    stroke-dashoffset: 0;
+
+/* ── card: banner + readings on the left, specs on the right ── */
+@media (min-width: 901px) {
+  .motd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 36px;
+    align-content: start;
+  }
+  .motd-art,
+  .motd-hi,
+  .motd .live,
+  .motd-apps {
+    grid-column: 1;
+  }
+  .motd-specs {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
   }
 }
-.dia-node rect {
-  fill: #0b0b0b;
-  stroke: var(--line-2);
-  transition:
-    stroke 0.3s,
-    fill 0.3s;
+
+/* ── architecture ─────────────────────────────────────── */
+.arch {
+  margin-top: 18px;
+  text-align: center;
 }
-.dia-node text {
+.arch ul {
+  list-style: none;
+}
+.arch-edge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.arch-node {
+  padding: 8px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: #0a0a0a;
+  color: var(--fg-2);
   font-size: 13px;
-  fill: var(--fg-2);
-  transition: fill 0.3s;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    color 0.3s;
 }
-.dia-node .dia-sub {
-  font-size: 9px;
-  fill: var(--fg-3);
+.arch-node small {
+  display: block;
+  font-size: 11px;
+  color: var(--fg-3);
 }
-.dia-node.is-lit rect {
-  stroke: var(--accent);
-  fill: color-mix(in srgb, var(--accent) 10%, #0b0b0b);
+.arch-node.is-lit {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, #0a0a0a);
+  color: var(--fg);
 }
-.dia-node.is-lit text {
-  fill: var(--fg);
+.arch-wire,
+.arch-drop {
+  display: block;
+  background: var(--line-2);
 }
-.dia-label {
-  font-size: 10px;
-  fill: var(--fg-3);
+.arch-wire {
+  flex: 0 1 70px;
+  height: 2px;
 }
-.dia-dot {
-  fill: var(--accent);
-  filter: drop-shadow(0 0 6px var(--accent));
+.arch-drop {
+  width: 2px;
+  height: 22px;
+  margin: 0 auto;
 }
-.dia-say {
+/* travelling dashes along the active route */
+.arch-wire.is-lit {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 14px);
+  animation: flow-x 0.8s linear infinite;
+}
+.arch-drop.is-lit {
+  background: repeating-linear-gradient(180deg, var(--accent) 0 8px, transparent 8px 14px);
+  animation: flow-y 0.8s linear infinite;
+}
+@keyframes flow-x {
+  to {
+    background-position: 14px 0;
+  }
+}
+@keyframes flow-y {
+  to {
+    background-position: 0 14px;
+  }
+}
+.arch-host {
+  padding: 14px;
+  border: 1px dashed var(--line-2);
+  border-radius: 12px;
+}
+.arch-title {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--fg);
+  text-align: left;
+}
+.arch-title span {
+  color: var(--fg-3);
+}
+.arch-apps {
   margin-top: 10px;
-  font-size: 12px;
+}
+.arch-ops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.arch-say {
+  margin-top: 12px;
+  font-size: 12.5px;
   color: var(--fg-2);
 }
+@media (max-width: 900px) {
+  .arch-ops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .arch-edge {
+    flex-direction: column;
+  }
+  .arch-wire {
+    flex: none;
+    width: 2px;
+    height: 14px;
+    background: var(--line-2) !important;
+  }
+  .arch-ops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .dia-route {
-    animation: none;
-    stroke-dashoffset: 0;
+  .arch-wire,
+  .arch-drop {
+    animation: none !important;
+  }
+}
+
+.motd-apps i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3fd17a;
+}
+.arch-apps {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.arch-apps .arch-node {
+  flex: 1 1 0;
+}
+.arch-apps .arch-wire {
+  align-self: center;
+  flex: 0 0 40px;
+}
+@media (max-width: 520px) {
+  .arch-apps {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .arch-apps .arch-wire {
+    display: none;
   }
 }

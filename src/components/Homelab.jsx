@@ -185,15 +185,8 @@ export default function Homelab() {
             </dl>
 
             <p className="motd-apps">
-              <span className="t-dim">
-                {containers}{' '}
-              </span>
-              {homelab.apps.map(([label]) => (
-                <span key={label} className="motd-app">
-                  <i aria-hidden="true" />
-                  {label}
-                </span>
-              ))}
+              <i aria-hidden="true" />
+              {containers}
             </p>
           </div>
 

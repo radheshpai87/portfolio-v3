@@ -811,37 +811,7 @@ export const homelab = {
   ],
   // one reading, not live
   snapshot: 'up 25 days · load 0.15 · 66°C',
-  // apps running in Docker: [label, project id or null]
-  apps: [
-    ['naksha', 'naksha'],
-    ['restro-engine', 'restro'],
-    ['counterengine', 'pos'],
-    ['clinic ×2', 'clinic'],
-    ['realty', 'meridian'],
-    ['freelanzzers', 'flz'],
-    ['beszel', null],
-  ],
-  containers: 16,
-  traces: {
-    request: [
-      ['visitor', ''],
-      ['cloudflare', 'TLS + CDN'],
-      ['tunnel', 'dialled out, nothing dials in'],
-      ['app', 'one container per app'],
-      ['postgres', 'one per app'],
-    ],
-    metric: [
-      ['containers', 'healthchecks'],
-      ['beszel-agent', 'per-container stats'],
-      ['beszel hub', 'dashboards'],
-    ],
-    backup: [
-      ['postgres', ''],
-      ['nightly dump', '02:15, encrypted'],
-      ['/opt/backups', 'on the SSD'],
-      ['laptop', 'off-box copy'],
-    ],
-  },
+  containers: 18,
 };
 
 // Open-source work, shown as `gh pr list` in the log section.
