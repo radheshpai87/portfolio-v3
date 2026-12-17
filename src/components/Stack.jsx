@@ -41,6 +41,8 @@ function Module({ m, index, onJump }) {
       </ol>
 
       <footer className="mod-xr mono" id={`xr-${index}`} aria-live="polite">
+        {/* lifted out of the flow, so a long list never changes the card's height */}
+        <div className={`mod-xr-in ${refs.length ? 'has-refs' : ''}`}>
         {!sym && <span className="t-dim">; hover a symbol for xrefs</span>}
         {sym && refs.length === 0 && <span className="t-dim">; {sym.name}: used outside these projects</span>}
         {refs.length > 0 && (
@@ -53,6 +55,7 @@ function Module({ m, index, onJump }) {
             ))}
           </>
         )}
+        </div>
       </footer>
     </article>
   );
