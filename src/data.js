@@ -632,7 +632,7 @@ export const commits = [
     type: 'feat',
     msg: 'technical lead @ Freelanzzers Tech Private Limited',
     body: 'Leading engineering on products local businesses run on: RestroEngine, CounterEngine, ClinicEngine and more.',
-    date: 'now',
+    date: 'Oct 2026 – now',
     where: 'Mangalore',
   },
   {
