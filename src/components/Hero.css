@@ -12,7 +12,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #040404;
-  overflow: hidden;
+  overflow: clip; /* hidden would make this a scroll box and break page snapping */
   box-shadow: 0 40px 120px -40px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
@@ -262,14 +262,10 @@
   margin-top: clamp(40px, 5vw, 64px);
   scroll-margin-top: 16px;
   opacity: 0;
-  translate: 0 14px;
-  transition:
-    opacity 0.6s var(--ease),
-    translate 0.7s var(--ease);
+  transition: opacity 0.6s var(--ease);
 }
 .out.is-in {
   opacity: 1;
-  translate: 0 0;
 }
 /* the command only types once its output scrolls into view */
 .out:not(.is-in) .typed {
@@ -279,7 +275,6 @@
 @media (prefers-reduced-motion: reduce) {
   .out {
     opacity: 1;
-    translate: none;
   }
 }
 /* sections render inside the terminal: drop their page-level spacing */
@@ -339,17 +334,28 @@
   }
 }
 
-/* ── Sections settle softly into place while scrolling ─── */
+/* ── Desktop: one section on screen at a time ─────────── */
 @media (min-width: 861px) and (min-height: 600px) {
   html {
-    scroll-snap-type: y proximity;
-  }
-  .first-screen {
-    scroll-snap-align: start;
-    scroll-margin-top: clamp(16px, 4vh, 48px);
+    scroll-padding-top: 0; /* sections land flush with the top */
   }
   .out {
-    scroll-snap-align: start;
-    scroll-margin-top: 24px;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 0;
+    padding-block: 32px;
+    scroll-margin-top: 0;
+  }
+  .term-end {
+    margin-top: 8px;
+  }
+}
+/* tall screens: let the shorter sections grow into the space */
+@media (min-width: 1200px) and (min-height: 940px) {
+  .out #about,
+  .out #contact {
+    zoom: 1.12;
   }
 }

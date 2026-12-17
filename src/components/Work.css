@@ -584,7 +584,7 @@ a.fx-shot:focus-visible .fx-shot-open {
 /* ── Desktop: compact text so the screenshot gets the room ─ */
 @media (min-width: 961px) and (min-height: 600px) {
   .fx {
-    height: clamp(620px, calc(100svh - 150px), 960px);
+    height: clamp(580px, calc(100svh - 225px), 960px);
   }
   .fx-view {
     padding: 22px 28px;

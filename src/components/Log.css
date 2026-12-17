@@ -421,7 +421,6 @@
   .gitlog-rows {
     max-height: clamp(380px, calc(100svh - 334px), 820px);
     overflow-y: auto;
-    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--line-2) transparent;
     /* fade the bottom edge so it reads as "more below" */

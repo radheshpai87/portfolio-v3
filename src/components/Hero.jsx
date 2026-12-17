@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { profile, projects, openSource } from '../data';
 import { useInView, useReducedMotion } from '../hooks';
+import { useSectionPager } from '../useSectionPager';
 import Portrait from './Portrait';
 import Work from './Work';
 import About from './About';
@@ -80,6 +81,7 @@ function Out({ cmd, children }) {
 }
 
 export default function Hero() {
+  useSectionPager();
   const reduced = useReducedMotion();
   const [run, setRun] = useState(false);
   const [selected, setSelected] = useState(projects[0].id);
