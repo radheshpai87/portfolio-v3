@@ -39,8 +39,8 @@ export function useSectionPager() {
         const top = el.getBoundingClientRect().top + y;
         return { top: Math.round(top), bottom: Math.round(top + el.offsetHeight) };
       });
-      // the section currently being read, if it is taller than the screen
-      const tall = sections.find((s) => s.bottom - s.top > vh + EDGE && y >= s.top - EDGE && y < s.bottom - EDGE);
+      // the section being read, if it is meaningfully taller than the screen (more than its padding)
+      const tall = sections.find((s) => s.bottom - s.top > vh + 60 && y >= s.top - EDGE && y < s.bottom - EDGE);
       if (tall && (dir > 0 ? y + vh < tall.bottom - EDGE : y > tall.top + EDGE)) return;
 
       const stops = [0, ...sections.map((s) => Math.min(s.top, max)), max];
