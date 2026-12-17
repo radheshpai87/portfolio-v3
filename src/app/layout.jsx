@@ -27,6 +27,7 @@ export const metadata = {
   creator: 'Radhesh Pai',
   keywords: ['Radhesh Pai', 'full-stack developer', 'Mangalore', 'Freelanzzers Tech', 'YENTECH', 'portfolio'],
   alternates: { canonical: '/' },
+  verification: { google: 'KZMUB26AubqL4vYUneFOakWjkEYCgMUDeaBu3pp9jCg' }, // Search Console
   icons: { icon: '/favicon.svg' },
   openGraph: {
     type: 'profile',

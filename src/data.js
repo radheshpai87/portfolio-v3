@@ -79,6 +79,7 @@ export const projects = [
     image: '/project-img/tandem.webp',
     github: 'https://github.com/radheshpai87/tandemrun',
     live: null,
+    links: [['npm package', 'https://www.npmjs.com/package/tandemrun']],
   },
   {
     id: 'checkdk',
