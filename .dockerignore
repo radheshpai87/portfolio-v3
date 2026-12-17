@@ -1,9 +1,11 @@
 node_modules
+.next
 dist
 .git
 .env
 .env.*
 !.env.example
 ops
+docs
 *.log
 .DS_Store

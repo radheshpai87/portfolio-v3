@@ -1,16 +1,21 @@
-# Bound to localhost; publish it through Cloudflare Tunnel (e.g. radhesh.me → http://localhost:3020).
+# Bound to localhost; publish it through Cloudflare Tunnel (radhesh.me → http://localhost:3020).
 services:
   portfolio:
     build:
       context: .
       args:
-        VITE_EMAILJS_SERVICE_ID: ${VITE_EMAILJS_SERVICE_ID:-}
-        VITE_EMAILJS_TEMPLATE_ID: ${VITE_EMAILJS_TEMPLATE_ID:-}
-        VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID: ${VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID:-}
-        VITE_EMAILJS_PUBLIC_KEY: ${VITE_EMAILJS_PUBLIC_KEY:-}
-        VITE_LAB_STATUS_URL: ${VITE_LAB_STATUS_URL:-}
+        NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${NEXT_PUBLIC_EMAILJS_SERVICE_ID:-}
+        NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ${NEXT_PUBLIC_EMAILJS_TEMPLATE_ID:-}
+        NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID: ${NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID:-}
+        NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${NEXT_PUBLIC_EMAILJS_PUBLIC_KEY:-}
+        NEXT_PUBLIC_LAB_STATUS_URL: ${NEXT_PUBLIC_LAB_STATUS_URL:-}
     image: portfolio-v3:latest
     container_name: portfolio_v3
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    mem_limit: 256m
     ports:
-      - "127.0.0.1:3020:80"
+      - "127.0.0.1:3020:3000"
