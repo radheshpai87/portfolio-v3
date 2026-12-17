@@ -132,7 +132,14 @@ export default function Homelab() {
             </div>
           </div>
 
-          <p className="box-specs">{homelab.specs.join('  ·  ')}</p>
+          <dl className="box-specs">
+            {homelab.specs.map(([k, v]) => (
+              <div key={k}>
+                <dt className="stat-label">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <ul className="gear mono" aria-label="What I use">

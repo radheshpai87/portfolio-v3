@@ -801,7 +801,16 @@ export const commits = [
 // The homelab, read off the machine itself (17 Dec 2026).
 export const homelab = {
   host: 'alpine-server',
-  specs: ['MacBook Pro 2012', 'i7, 4 cores / 8 threads', '8 GB', '512 GB SSD', 'Alpine Linux', 'Docker'],
+  specs: [
+    ['machine', 'MacBook Pro 15" Retina, mid-2012'],
+    ['processor', 'Core i7-3720QM · 4C / 8T · up to 3.6 GHz'],
+    ['memory', '8 GB DDR3-1600 · 4 GB swap'],
+    ['storage', '512 GB Apple SSD'],
+    ['graphics', 'Intel HD 4000 · GeForce GT 650M'],
+    ['network', '802.11n Wi-Fi · Tunnel + Tailscale'],
+    ['system', 'Alpine 3.24 · kernel 6.18 LTS · Docker 29'],
+    ['battery', '788 cycles · 66% health · its UPS'],
+  ],
   // shown only when the live stream can't be reached
   saved: { cpu_pct: 2, mem_used_kb: 2202000, mem_total_kb: 8039760, cpu_temp_c: 65, rx_bps: 3000, tx_bps: 1500, containers: 18, healthy: 18 },
 };
