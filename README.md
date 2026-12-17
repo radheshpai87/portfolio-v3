@@ -1,172 +1,158 @@
-# radhesh.me — portfolio v3
+<div align="center">
 
-Personal site of **Radhesh Pai**: black, typographic, and built as one terminal session. It opens on
-`neofetch` (a dot-matrix portrait beside system info). Every section is on the page from the start, as the
-output of a command; as each one scrolls into view its command types itself and the output fades in.
-No navbar, no prompt to type into: just scroll.
+# radhesh.me
 
-React 19 + Vite + plain CSS. No UI libraries. The previous version (v2) lives at
-[radheshpai87/portfolio_website_v2](https://github.com/radheshpai87/portfolio_website_v2).
+**A portfolio that boots like a terminal.**
+
+Technical Lead at Freelanzzers Tech · President of YENTECH · Full-stack developer from Mangalore
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-0095b6?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![Docker](https://img.shields.io/badge/Docker-ready-0095b6?style=flat-square&logo=docker&logoColor=white)](#run-it)
+[![Self-hosted](https://img.shields.io/badge/self--hosted-on%20a%202012%20MacBook-333?style=flat-square)](#the-homelab)
+
+<img src="docs/screenshots/home.webp" alt="neofetch hero: a dot-matrix portrait beside name, roles and stats" width="100%">
+
+</div>
+
+## Tour
+
+It opens on `neofetch`: a portrait drawn in dots (hover it and your cursor reveals the real colours), then every
+section prints as the output of a command.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### `ls ~/work`
+30 projects as C functions: grouped, filterable with `/`, stepped with `↑ ↓`.
+
+<img src="docs/screenshots/work.webp" alt="Selected work: a list of projects beside a preview">
+</td>
+<td width="50%" valign="top">
+
+### `ls ~/stack`
+Skills as linked libraries. Hover one to see which projects use it.
+
+<img src="docs/screenshots/stack.webp" alt="Stack as import tables">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### `git log`
+A real multi-branch graph: `main`, `yentech`, `hackathons`, `open-source`. Click a branch to isolate it.
+
+<img src="docs/screenshots/git-log.webp" alt="Career as a git log graph">
+</td>
+<td width="50%" valign="top">
+
+### `ssh radz@alpine-server`
+Live CPU, memory and network from my own server, with an animated architecture diagram.
+
+<img src="docs/screenshots/homelab.webp" alt="Homelab: live metrics and architecture diagram">
+</td>
+</tr>
+</table>
+
+## Design notes
+
+- **Black, with one accent.** Bondi Blue `#0095b6`, the colour of Apple's translucent 1998 iMac G3: you could see the machine working inside, which is the point of this site.
+- **No navbar.** Scrolling is the navigation, and sections settle softly into place.
+- **Accessible.** Keyboard support, visible focus, `prefers-reduced-motion`, and a screen-reader index of every project.
+- **Fast and indexable.** Statically prerendered, self-hosted fonts, Open Graph card, JSON-LD, sitemap and robots.
+
+<div align="center">
+<img src="docs/screenshots/og.png" alt="Open Graph preview card" width="70%">
+</div>
+
+## The homelab
+
+```
+visitor ─▶ Cloudflare ─▶ tunnel (dialled out, no open ports) ─▶ apps ─▶ postgres
+                              └──▶ lab_status ──▶ this site, every 2 s
+```
+
+A 2012 MacBook Pro running Alpine Linux. [`ops/lab-status`](ops/lab-status) is a dependency-free Node server that
+samples `/proc` and `/sys` every 2 seconds and streams it over Server-Sent Events. Only numbers leave the box: no
+IPs, ports or container names. One sampler serves every visitor.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev            # http://localhost:5173
+npm run dev                      # http://localhost:3000
 ```
 
-### Docker
+**Docker** (what production runs):
 
 ```bash
-docker compose up -d --build   # http://localhost:3020
+cp .env.example .env             # fill in what you need
+docker compose up -d --build     # http://localhost:3020
 ```
 
-A multi-stage build: Node builds the site, nginx serves `dist/` (long cache for fingerprinted assets, real
-404s for missing files). Build-time settings (`VITE_EMAILJS_*`, `VITE_LAB_STATUS_URL`) are read from `.env` and
-passed as build args. Vercel Analytics is only included when building on Vercel.
+A multi-stage build into Next's standalone output, running as a non-root user on a read-only filesystem.
 
-## What's in it
+### Environment
 
-| Section | Idea |
+All optional. `NEXT_PUBLIC_*` values are compiled into the browser bundle, so **rebuild after changing them**.
+
+| Variable | What it does |
 | --- | --- |
-| **neofetch** | Dot-matrix portrait that prints in and reacts to the cursor, the name (rolls into leetspeak on hover), and info rows: roles, education, projects, wins |
-| `ls ~/work` | A "functions window": every project is a function with a C signature, preview, award, and imports. Grouped, filterable, keyboard-navigable |
-| `cat about.md` | Bio next to a C `struct radhesh` memory layout |
-| `ls ~/stack` | Skills as an import table, each symbol cross-referenced to the projects that use it |
-| `git log` | Roles, hackathon wins and education as `git log --graph`, open-source PRs on their own branch, plus a `gh pr list` of merged PRs |
-| `./contact.sh` | Direct links plus a validated contact form |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service for the contact form |
+| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | Template that emails you the message |
+| `NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID` | Optional auto-reply to the sender |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key |
+| `NEXT_PUBLIC_LAB_STATUS_URL` | Live stats source (default `https://status.radhesh.me`) |
 
-### Keyboard
+Without the EmailJS values the form opens the visitor's mail app instead.
 
-| Key | Action |
-| --- | --- |
-| `/` | filter projects (while the work output is on screen) |
-| `↑ ↓` / `j k` | step through projects |
+<details>
+<summary><b>Setting up EmailJS</b></summary>
 
-## Run it
+1. Create a free account at [emailjs.com](https://www.emailjs.com).
+2. **Email Services → Add New Service** (Gmail). Copy the **Service ID**.
+3. **Email Templates → Create New Template.** Set *To email* to your address, *Reply To* to `{{reply_to}}`,
+   subject `[portfolio] {{subject}}`, and a body using `{{name}} {{email}} {{time}} {{message}}`.
+   Copy the **Template ID**.
+4. **Account → General**: copy the **Public Key**.
+5. Put the three values in `.env` and rebuild.
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run lint
-```
+The form header shows **● smtp ready** once it is configured. It also validates input and has a hidden
+honeypot field against spam bots.
+</details>
 
 ## Editing content
 
-**Everything the site says lives in [`src/data.js`](src/data.js).** Components only handle presentation.
-
-### Add a project
-
-Append an object to `projects`:
+Everything the site says lives in [`src/data.js`](src/data.js): projects, skills, the git log, the homelab.
 
 ```js
 {
-  id: 'my-app',                 // unique, used for xrefs
-  group: 'builds',              // flagship | flz | builds | campus | early (see `groups`)
-  sym: 'my_app',                // shown as the function name
-  title: 'My App',
-  year: 2026,
-  ret: 'int',                   // return type in the signature
-  params: 'const char *input',  // or 'void'
-  comment: '/* optional */',
-  kind: 'web · AI',             // short category label
-  description: 'One or two sentences on what it does and why.',
-  tech: ['React', 'Node.js'],
-  image: '/project-img/my-app.webp',   // or null for a typographic placeholder
-  github: 'https://github.com/…',      // or null
-  private: true,                       // optional: closed-source client work
-  live: 'https://…',                   // or null
+  id: 'my-app', group: 'builds', sym: 'my_app', title: 'My App', year: 2026,
+  ret: 'int', params: 'void', kind: 'web · AI',
+  description: 'One short sentence.',
+  tech: ['Next.js'], image: '/project-img/my-app.webp',
+  github: 'https://github.com/…', live: null,
 }
 ```
 
-Screenshots go in `public/project-img/`. Convert to WebP to keep the site fast:
+Groups: `flagship`, `flz`, `builds`, `campus`, `early`. For git log rows, give each commit a `branch`
+(`main`, `yentech`, `hackathons`, `open-source`) in date order; add `photos: [[src, alt]]` to pop images on hover.
 
-```bash
-cwebp -q 82 -resize 1280 0 shot.png -o public/project-img/my-app.webp
-```
-
-Then add the project's `id` to the `xrefs` of the matching skills in `modules`, so the Stack section links to it.
-The list is filterable and scrolls, so it handles dozens of projects.
-
-### Experience, skills, certificates
-
-- `commits`: timeline rows, newest first. `lane: 1` puts a row on the side branch.
-- `modules`: skill libraries and their symbols.
-- `certs`: the `git tag` list.
-
-### Git log branches
-
-`commits` in `src/data.js` are newest first, and each has a `branch`: `main`, `yentech` (events I've run or
-spoken at), `hackathons`, or `open-source`. Branches are declared in `branches` with the main commit they fork
-from (`from`) and, if merged, the main commit they merge into (`to`). Add a commit to a branch by giving it that
-`branch` and placing it in date order; the graph draws itself.
-
-### Photos on git log commits
-
-Any commit in `commits` (in `src/data.js`) can carry photos. Hovering the row fans them out next to the cursor (tap on
-phones). Put the images in `public/log/`, then add:
-
-```js
-photos: [
-  ['/log/openloop-stage.webp', 'Opening talk at OpenLoop'],
-  ['/log/openloop-teams.webp', 'Teams at 3 a.m.'],
-],
-```
-
-Up to four are shown. Convert first to keep them light: `magick in.jpg -resize x900 -quality 82 public/log/name.webp`.
-
-## Colour
-
-Black background, one accent: **Bondi Blue `#0095B6`**, the colour of Apple's translucent 1998 iMac G3 (credited in the footer with a `git blame` on the CSS line). Set as `--accent` in `src/index.css`.
-
-## Setting up the contact form (EmailJS)
-
-The form works without setup: it opens the visitor's mail app with the message pre-filled. To have it **send email
-directly** instead:
-
-1. Create a free account at [emailjs.com](https://www.emailjs.com/).
-2. **Email Services → Add New Service →** Gmail. Connect `radheshpaiwork@gmail.com`. Copy the **Service ID**.
-3. **Email Templates → Create New Template** (the one that notifies you):
-   - **To email:** `radheshpaiwork@gmail.com`
-   - **Reply To:** `{{reply_to}}`
-   - **Subject:** `[portfolio] {{subject}}`
-   - **Content:**
-     ```
-     From: {{name}} <{{email}}>
-     Sent: {{time}} IST
-
-     {{message}}
-     ```
-   Copy the **Template ID**.
-4. *(Optional)* Create a second template that auto-replies to the visitor: set **To email** to `{{email}}` and write
-   a short thank-you. Copy its ID.
-5. **Account → General**: copy your **Public Key**.
-6. Copy `.env.example` to `.env` and paste the values in. Restart `npm run dev`.
-7. **On Vercel:** Project → Settings → Environment Variables → add the same four `VITE_EMAILJS_*` variables, then
-   redeploy.
-
-When it's configured, the form header shows **● smtp ready** instead of **● via mail app**.
-
-Template variables available: `name`, `email`, `reply_to`, `subject`, `message`, `time`.
-The form also has validation and a hidden honeypot field to filter out spam bots.
-
-## Project structure
+## Layout
 
 ```
 src/
-  data.js            ← all content
-  portrait.js        ← dot-matrix portrait (generated from a photo)
-  theme.js           ← reads CSS variables
-  hooks.js           ← in-view, tilt, media queries
-  index.css          ← tokens, shared styles
-  App.jsx            ← layout
-  components/
-    Hero             the terminal session: neofetch, then each section as a command's output
-    Portrait         canvas dot-matrix portrait (data in src/portrait.js)
-    Work, About, Stack, Log, Contact, Footer
-    SectionHead
+  app/            layout (metadata, fonts, JSON-LD), page, robots, sitemap, project index
+  components/     Hero, Work, About, Stack, Log, Homelab, LabDiagram, Contact, Footer, Portrait
+  data.js         all content
+  portrait.js     the dot-matrix portrait
+ops/lab-status/   live metrics server for the homelab
+docs/             screenshots
 ```
 
-Accessibility: semantic landmarks, skip link, visible focus, keyboard support throughout, and `prefers-reduced-motion`
-respected.
+The previous version (v2) lives at [radheshpai87/portfolio_website_v2](https://github.com/radheshpai87/portfolio_website_v2).
+
+<div align="center">
+<sub>Built by <a href="https://radhesh.me">Radhesh Pai</a></sub>
+</div>
