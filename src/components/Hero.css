@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding-block: clamp(16px, 4vh, 48px) clamp(40px, 7vh, 80px);
+  padding-block: clamp(16px, 4vh, 48px) 24px;
 }
 .hero > .wrap {
   width: 100%;
@@ -259,7 +259,7 @@
   overflow-anchor: none; /* new output pushes the prompt down instead of jumping */
 }
 .out {
-  margin-top: clamp(28px, 3.5vw, 44px);
+  margin-top: clamp(40px, 5vw, 64px);
   scroll-margin-top: 16px;
   opacity: 0;
   translate: 0 14px;
@@ -339,7 +339,7 @@
   }
 }
 
-/* ── One section per screen, settling softly into place ─── */
+/* ── Sections settle softly into place while scrolling ─── */
 @media (min-width: 861px) and (min-height: 600px) {
   html {
     scroll-snap-type: y proximity;
@@ -349,13 +349,7 @@
     scroll-margin-top: clamp(16px, 4vh, 48px);
   }
   .out {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin-top: 0;
-    padding-block: 28px;
     scroll-snap-align: start;
-    scroll-margin-top: 0;
+    scroll-margin-top: 24px;
   }
 }
