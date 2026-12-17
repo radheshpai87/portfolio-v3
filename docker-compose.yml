@@ -4,12 +4,12 @@ services:
     build:
       context: .
       args:
-        NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${NEXT_PUBLIC_EMAILJS_SERVICE_ID:-}
-        NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ${NEXT_PUBLIC_EMAILJS_TEMPLATE_ID:-}
-        NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID: ${NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID:-}
-        NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${NEXT_PUBLIC_EMAILJS_PUBLIC_KEY:-}
         NEXT_PUBLIC_LAB_STATUS_URL: ${NEXT_PUBLIC_LAB_STATUS_URL:-}
     image: portfolio-v3:latest
+    # read by the server only; never part of the build or the browser bundle
+    environment:
+      GMAIL_USER: ${GMAIL_USER:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
     container_name: portfolio_v3
     restart: unless-stopped
     read_only: true

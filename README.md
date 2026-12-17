@@ -101,32 +101,20 @@ ssh -t alpine-server /opt/apps/portfolio-v3/ops/setup-env.sh
 
 ### Environment
 
-All optional. `NEXT_PUBLIC_*` values are compiled into the browser bundle, so **rebuild after changing them**.
+All optional. Set them with `ops/setup-env.sh`.
 
 | Variable | What it does |
 | --- | --- |
-| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service for the contact form |
-| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | Template that emails you the message |
-| `NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID` | Optional auto-reply to the sender |
-| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key |
+| `GMAIL_APP_PASSWORD` | Lets the contact form send mail ([create one](https://myaccount.google.com/apppasswords); needs 2-Step Verification) |
+| `GMAIL_USER` | Gmail address that sends and receives (defaults to the address in `src/data.js`) |
 | `NEXT_PUBLIC_LAB_STATUS_URL` | Live stats source (default `https://status.radhesh.me`) |
 
-Without the EmailJS values the form opens the visitor's mail app instead.
+Without an app password the form opens the visitor's mail app instead.
 
-<details>
-<summary><b>Setting up EmailJS</b></summary>
-
-1. Create a free account at [emailjs.com](https://www.emailjs.com).
-2. **Email Services → Add New Service** (Gmail). Copy the **Service ID**.
-3. **Email Templates → Create New Template.** Set *To email* to your address, *Reply To* to `{{reply_to}}`,
-   subject `[portfolio] {{subject}}`, and a body using `{{name}} {{email}} {{time}} {{message}}`.
-   Copy the **Template ID**.
-4. **Account → General**: copy the **Public Key**.
-5. Run `ops/setup-env.sh` (or put the three values in `.env` and rebuild).
-
-The form header shows **● smtp ready** once it is configured. It also validates input and has a hidden
-honeypot field against spam bots.
-</details>
+**Contact form.** `POST /api/contact` sends two emails designed in [`src/mail/templates.js`](src/mail/templates.js):
+a notification to you with a Reply button, and a short auto-reply to the visitor. It validates input, has a
+honeypot, rate-limits per visitor, and the auto-reply never repeats what the visitor typed. The password is
+read at run time by the server only.
 
 ## Editing content
 
@@ -149,7 +137,8 @@ Groups: `flagship`, `flz`, `builds`, `campus`, `early`. For git log rows, give e
 
 ```
 src/
-  app/            layout (metadata, fonts, JSON-LD), page, robots, sitemap, project index
+  app/            layout (metadata, fonts, JSON-LD), page, api/contact, robots, sitemap
+  mail/           the two contact-form email templates
   components/     Hero, Work, About, Stack, Log, Homelab, Contact, Footer, Portrait
   data.js         all content
   portrait.js     the dot-matrix portrait

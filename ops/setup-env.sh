@@ -11,43 +11,35 @@ ENV_FILE=.env
 
 current() { [ -f "$ENV_FILE" ] && sed -n "s/^$1=//p" "$ENV_FILE" | head -n1 || true; }
 
-ask() { # ask NAME "label"
-  old=$(current "$1")
-  if [ -n "$old" ]; then hint=" [keep: $old]"; else hint=" [empty]"; fi
-  printf '\n%s\n  %s%s: ' "$2" "$1" "$hint"
-  IFS= read -r new || new=""
-  new=$(printf '%s' "$new" | tr -d " \t\r\"'")
-  case "$new" in
-    "") new="$old" ;;
-    "-") new="" ;;
-  esac
-  case "$new" in
-    *[!A-Za-z0-9_.:/-]*) printf '  Unexpected characters, keeping the old value.\n'; new="$old" ;;
-  esac
-  eval "V_$1=\$new"
-}
+printf 'Gmail address that sends and receives (Enter = the one on the site)\n  GMAIL_USER [%s]: ' "$(current GMAIL_USER)"
+IFS= read -r user || user=""
+user=$(printf '%s' "$user" | tr -d " \t\r\"'")
+[ -z "$user" ] && user=$(current GMAIL_USER)
+[ "$user" = "-" ] && user=""
 
-echo "Contact form (EmailJS, https://dashboard.emailjs.com). Leave empty to use the visitor's mail app."
-ask NEXT_PUBLIC_EMAILJS_SERVICE_ID  "Email Services -> your service -> Service ID"
-ask NEXT_PUBLIC_EMAILJS_TEMPLATE_ID "Email Templates -> the one that emails you -> Template ID"
-ask NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID "Optional auto-reply Template ID"
-ask NEXT_PUBLIC_EMAILJS_PUBLIC_KEY  "Account -> General -> Public Key"
-ask NEXT_PUBLIC_LAB_STATUS_URL      "Live stats URL (empty = https://status.radhesh.me)"
+old=$(current GMAIL_APP_PASSWORD)
+if [ -n "$old" ]; then hint="Enter = keep the saved one"; else hint="not set yet"; fi
+printf '\nGmail App Password: 16 letters from https://myaccount.google.com/apppasswords\n  GMAIL_APP_PASSWORD (%s, typing is hidden): ' "$hint"
+stty -echo 2>/dev/null || true
+IFS= read -r pass || pass=""
+stty echo 2>/dev/null || true
+printf '\n'
+pass=$(printf '%s' "$pass" | tr -d " \t\r\"'") # Google shows it with spaces
+case "$pass" in
+  "") pass="$old" ;;
+  "-") pass="" ;;
+  *[!a-zA-Z]*) echo "  An App Password is letters only; keeping the old value."; pass="$old" ;;
+  ????????????????) ;;
+  *) echo "  An App Password has exactly 16 letters; keeping the old value."; pass="$old" ;;
+esac
+
+stats=$(current NEXT_PUBLIC_LAB_STATUS_URL)
 
 umask 077
 tmp=$(mktemp "$ENV_FILE.XXXXXX")
-for name in NEXT_PUBLIC_EMAILJS_SERVICE_ID NEXT_PUBLIC_EMAILJS_TEMPLATE_ID \
-  NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID NEXT_PUBLIC_EMAILJS_PUBLIC_KEY NEXT_PUBLIC_LAB_STATUS_URL; do
-  eval "printf '%s=%s\n' \"$name\" \"\$V_$name\""
-done > "$tmp"
+printf 'GMAIL_USER=%s\nGMAIL_APP_PASSWORD=%s\nNEXT_PUBLIC_LAB_STATUS_URL=%s\n' "$user" "$pass" "$stats" > "$tmp"
 mv "$tmp" "$ENV_FILE"
 printf '\nSaved %s (readable by you only).\n' "$ENV_FILE"
-
-# A half-filled EmailJS setup makes the form fall back to the mail app.
-if [ -n "$V_NEXT_PUBLIC_EMAILJS_SERVICE_ID$V_NEXT_PUBLIC_EMAILJS_TEMPLATE_ID$V_NEXT_PUBLIC_EMAILJS_PUBLIC_KEY" ] &&
-  { [ -z "$V_NEXT_PUBLIC_EMAILJS_SERVICE_ID" ] || [ -z "$V_NEXT_PUBLIC_EMAILJS_TEMPLATE_ID" ] || [ -z "$V_NEXT_PUBLIC_EMAILJS_PUBLIC_KEY" ]; }; then
-  echo "Note: Service ID, Template ID and Public Key are all needed for the form to send directly."
-fi
 
 printf 'Rebuild and restart the site now? [Y/n] '
 IFS= read -r go || go=""
@@ -55,4 +47,17 @@ case "$go" in
   n | N) echo "Later: docker compose up -d --build"; exit 0 ;;
 esac
 docker compose up -d --build
+
+# Ask Gmail whether it accepts the password, without sending anything.
+if [ -n "$pass" ]; then
+  sleep 3
+  docker compose exec -T portfolio node -e '
+    const n = require("nodemailer");
+    const user = process.env.GMAIL_USER || "radheshpaiwork@gmail.com";
+    n.createTransport({ service: "gmail", auth: { user, pass: process.env.GMAIL_APP_PASSWORD } })
+      .verify()
+      .then(() => console.log("Gmail accepted the password for " + user + "."))
+      .catch((e) => { console.log("Gmail refused it: " + e.message); process.exit(1); });
+  ' || echo "Check the password, then run this script again."
+fi
 echo "Done: http://127.0.0.1:3020 on this machine."

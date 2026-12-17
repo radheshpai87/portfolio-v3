@@ -2,6 +2,7 @@
 const nextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  serverExternalPackages: ['nodemailer'], // kept as a package: ops/setup-env.sh uses it too
   async headers() {
     return [
       {

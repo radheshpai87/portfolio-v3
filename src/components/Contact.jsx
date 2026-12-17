@@ -1,25 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { profile } from '../data';
 import { useInView } from '../hooks';
 import SectionHead from './SectionHead';
 import './Contact.css';
-
-// Next only inlines NEXT_PUBLIC_* when each one is written out in full.
-const env = {
-  NEXT_PUBLIC_EMAILJS_SERVICE_ID: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-  NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-  NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID: process.env.NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID,
-  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
-};
-const EMAILJS = {
-  service: env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-  template: env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-  autoReply: env.NEXT_PUBLIC_EMAILJS_AUTO_REPLY_TEMPLATE_ID,
-  key: env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
-};
-const emailjsReady = Boolean(EMAILJS.service && EMAILJS.template && EMAILJS.key);
 
 const EMPTY = { name: '', email: '', subject: '', message: '', company: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -56,6 +41,14 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState({ state: 'idle' });
+  const [ready, setReady] = useState(false); // can the server send mail?
+
+  useEffect(() => {
+    fetch('/api/contact')
+      .then((r) => r.json())
+      .then((j) => setReady(Boolean(j.ready)))
+      .catch(() => {});
+  }, []);
 
   const set = (k) => (e) => {
     const next = { ...f, [k]: e.target.value };
@@ -76,42 +69,35 @@ export default function Contact() {
       setStatus({ state: 'invalid' });
       return;
     }
-    // Bots fill hidden fields; people don't.
-    if (f.company) {
-      setStatus({ state: 'sent' });
-      setF(EMPTY);
-      return;
-    }
-
     const params = {
       name: f.name.trim(),
       email: f.email.trim(),
-      reply_to: f.email.trim(),
       subject: f.subject.trim() || 'Hello from radhesh.me',
       message: f.message.trim(),
-      time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      company: f.company, // honeypot, checked by the server
     };
-
-    if (!emailjsReady) {
-      // No mail service configured: hand off to the visitor's mail app.
+    const handOff = () => {
+      // No mail service: hand off to the visitor's mail app.
       const body = `${params.message}\n\n— ${params.name} (${params.email})`;
       window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(params.subject)}&body=${encodeURIComponent(body)}`;
       setStatus({ state: 'mailto' });
-      return;
-    }
+    };
 
     setStatus({ state: 'sending' });
     try {
-      const { default: emailjs } = await import('@emailjs/browser');
-      await emailjs.send(EMAILJS.service, EMAILJS.template, params, { publicKey: EMAILJS.key });
-      if (EMAILJS.autoReply) {
-        emailjs.send(EMAILJS.service, EMAILJS.autoReply, params, { publicKey: EMAILJS.key }).catch(() => {});
-      }
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(params),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.status === 503 && out.error === 'not_configured') return handOff();
+      if (!res.ok) throw new Error(out.error || `HTTP ${res.status}`);
       setStatus({ state: 'sent' });
       setF(EMPTY);
       setTouched({});
     } catch (err) {
-      setStatus({ state: 'error', detail: err?.text || err?.message || 'network error' });
+      setStatus({ state: 'error', detail: err?.message || 'network error' });
     }
   };
 
@@ -164,8 +150,8 @@ export default function Contact() {
                 <span className="t-fn">connect</span>
                 <span className="t-dim">(</span>radz<span className="t-dim">)</span>
               </span>
-              <span className={`form-mode ${emailjsReady ? 'is-live' : ''}`}>
-                {emailjsReady ? '● smtp ready' : '● via mail app'}
+              <span className={`form-mode ${ready ? 'is-live' : ''}`}>
+                {ready ? '● smtp ready' : '● via mail app'}
               </span>
             </div>
 
