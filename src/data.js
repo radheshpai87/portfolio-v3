@@ -111,7 +111,7 @@ export const projects = [
     tech: ['Next.js', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Elasticsearch', 'React Flow', 'Docker'],
     image: '/project-img/nlpq.webp',
     github: 'https://github.com/radheshpai87/nlp-query-engine',
-    live: 'https://nlp.radhesh.me/',
+    live: null,
   },
   {
     id: 'autoaudit',
@@ -194,7 +194,7 @@ export const projects = [
     image: '/project-img/meridian.webp',
     github: null,
     private: true,
-    live: null,
+    live: 'https://realty.radhesh.me/',
   },
   {
     id: 'studio',
@@ -239,7 +239,7 @@ export const projects = [
     tech: ['Next.js', 'Prisma', 'PostgreSQL', 'Auth.js', 'Zod', 'Docker'],
     image: '/project-img/novadesk.webp',
     github: 'https://github.com/radheshpai87/SaaSRBAC',
-    live: 'https://saas.radhesh.me',
+    live: null,
   },
 
   // ── builds & hackathons ──────────────────────────────────
