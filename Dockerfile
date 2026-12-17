@@ -21,6 +21,8 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build /app/public ./public
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+# the whole package: ops/setup-env.sh loads it too, and tracing only copies what the route imports
+COPY --from=deps /app/node_modules/nodemailer ./node_modules/nodemailer
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=60s --timeout=5s CMD wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1
