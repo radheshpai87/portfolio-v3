@@ -7,31 +7,6 @@ import SectionHead from './SectionHead';
 import './Work.css';
 
 
-function TerminalShot() {
-  return (
-    <pre className="fx-term" aria-label="Terminal session of the password manager">
-      <span className="t-dim">$</span> python pass_vault.py{'\n'}
-      <span className="t-fn">[?]</span> master password: <span className="t-dim">••••••••••••</span>
-      {'\n'}
-      <span className="t-str">[+]</span> vault unlocked <span className="t-dim">(mysql://localhost/vault)</span>
-      {'\n\n'}
-      <span className="t-dim">vault&gt;</span> add github.com{'\n'}
-      {'  '}username: <span className="t-str">radheshpai87</span>
-      {'\n'}
-      {'  '}password: <span className="t-dim">••••••••</span>
-      {'\n'}
-      <span className="t-str">[+]</span> saved entry #4{'\n\n'}
-      <span className="t-dim">vault&gt;</span> list{'\n'}
-      <span className="t-dim">{'  '}id  site            user</span>
-      {'\n'}
-      {'  '}1   mail.google.com radz{'\n'}
-      {'  '}2   linkedin.com    radheshpai{'\n'}
-      {'  '}4   github.com      radheshpai87{'\n\n'}
-      <span className="t-dim">vault&gt;</span> <span className="fx-term-cursor" />
-    </pre>
-  );
-}
-
 function Placeholder({ p }) {
   return (
     <div className="fx-ph" aria-hidden="true">
@@ -121,13 +96,11 @@ function Detail({ p }) {
             <i />
             <i />
           </span>
-          <span className="fx-shot-url">{(p.live || p.github || (p.id === 'pwm' ? 'tty1 · illustrative session' : `~/projects/${p.sym}`)).replace(/^https?:\/\//, '')}</span>
+          <span className="fx-shot-url">{(p.live || p.github || `~/projects/${p.sym}`).replace(/^https?:\/\//, '')}</span>
         </div>
         <div className="fx-shot-img" style={p.image ? { '--shot': `url(${p.image})` } : undefined}>
           {p.image ? (
             <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" decoding="async" />
-          ) : p.id === 'pwm' ? (
-            <TerminalShot />
           ) : (
             <Placeholder p={p} />
           )}
