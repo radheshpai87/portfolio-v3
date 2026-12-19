@@ -237,7 +237,11 @@
 }
 
 @media (max-width: 520px) {
+  .term-bar {
+    padding: 10px 12px;
+  }
   .term-body {
+    padding: 16px 14px;
     font-size: 12.5px;
   }
   .neo-dl .neo-row {

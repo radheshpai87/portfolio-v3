@@ -28,17 +28,19 @@
 .links li {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
+  min-width: 0;
 }
 .links-k {
-  width: 72px;
+  width: 68px;
   flex: none;
   font-size: 12px;
   color: var(--fg-3);
 }
 .links-v {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -55,6 +57,7 @@
   background-size: 100% 1px;
 }
 .link-copy {
+  flex: none;
   margin-left: auto;
   padding: 3px 9px;
   font-size: 11.5px;
@@ -76,15 +79,18 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: clamp(20px, 3vw, 32px);
+  min-width: 0;
+  padding: clamp(16px, 3vw, 32px);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: color-mix(in srgb, var(--bg-2) 85%, transparent);
 }
 .form-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 6px 12px;
   padding-bottom: 16px;
   font-size: 14px;
   border-bottom: 1px solid var(--line);
@@ -210,12 +216,18 @@
 
 @media (max-width: 960px) {
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 560px) {
+  .links-k {
+    width: 56px;
+  }
+  .links-v {
+    font-size: 13.5px;
+  }
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .form-send {
     width: 100%;

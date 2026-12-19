@@ -351,6 +351,14 @@ a.fx-shot:focus-visible .fx-shot-open {
 }
 
 @media (max-width: 640px) {
+  .fx-view {
+    padding: 16px 14px;
+  }
+  .fx-sig {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow-x: visible;
+  }
   .fx-body {
     grid-template-columns: 1fr;
   }
