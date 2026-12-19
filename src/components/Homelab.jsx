@@ -113,22 +113,90 @@ export default function Homelab() {
             </Stat>
           </div>
 
-          <div className="route" role="img" aria-label="Visitors reach Cloudflare; the laptop dials out to it, so no ports are open.">
-            <span className="route-node">you</span>
-            <span className="route-wire" aria-hidden="true" />
-            <span className="route-node">cloudflare</span>
-            <span className="route-wire is-tunnel" aria-hidden="true">
-              <em>no open ports</em>
-            </span>
-            <div className="route-box">
-              <div className="cubes" aria-hidden="true">
-                {Array.from({ length: total }, (_, i) => (
-                  <i key={i} className={i < healthy ? 'is-up' : ''} style={{ '--i': i }} />
-                ))}
+          <div
+            className="arch"
+            role="img"
+            aria-label="Architecture diagram: visitors connect over HTTPS to Cloudflare Edge, which routes through an outbound cloudflared tunnel with no open ports to alpine-server running web apps, databases with backups, and live telemetry containers on Alpine Linux with Tailscale and battery UPS."
+          >
+            <div className="arch-stage">
+              <div className="arch-node">
+                <span className="arch-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="4" width="18" height="13" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                  </svg>
+                </span>
+                <div className="arch-node-text">
+                  <strong>you</strong>
+                  <span>visitor browser</span>
+                </div>
               </div>
-              <span>
-                {healthy}/{total} containers up
-              </span>
+
+              <div className="arch-link" aria-hidden="true">
+                <span className="arch-link-label">https</span>
+                <span className="arch-link-line" />
+              </div>
+
+              <div className="arch-node arch-node--edge">
+                <span className="arch-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17.3 9a4 4 0 0 1 .2 10Z" />
+                  </svg>
+                </span>
+                <div className="arch-node-text">
+                  <strong>cloudflare</strong>
+                  <span>dns · tls · edge</span>
+                </div>
+              </div>
+
+              <div className="arch-link arch-link--tunnel" aria-hidden="true">
+                <span className="arch-link-label">cloudflared tunnel</span>
+                <span className="arch-link-line" />
+                <span className="arch-link-sub">outbound · 0 open ports</span>
+              </div>
+
+              <div className="arch-host">
+                <div className="arch-host-head">
+                  <span className="arch-host-title">
+                    <i className={`arch-dot ${live ? 'is-live' : ''}`} aria-hidden="true" />
+                    {homelab.host}
+                  </span>
+                  <span className="arch-host-badge">
+                    {healthy}/{total} healthy
+                  </span>
+                </div>
+
+                <div className="arch-layers">
+                  <div className="arch-layer">
+                    <span className="arch-layer-name">apps &amp; proxy</span>
+                    <span className="arch-layer-desc">web · apis · reverse proxy</span>
+                  </div>
+                  <div className="arch-layer">
+                    <span className="arch-layer-name">data &amp; backup</span>
+                    <span className="arch-layer-desc">postgres · scheduled dumps</span>
+                  </div>
+                  <div className="arch-layer">
+                    <span className="arch-layer-name">observability</span>
+                    <span className="arch-layer-desc">sse 2 s · metrics agent</span>
+                  </div>
+                </div>
+
+                <div className="arch-matrix">
+                  <div className="cubes" aria-hidden="true">
+                    {Array.from({ length: total }, (_, i) => (
+                      <i key={i} className={i < healthy ? 'is-up' : ''} style={{ '--i': i }} />
+                    ))}
+                  </div>
+                  <span className="arch-matrix-label">docker runtime</span>
+                </div>
+
+                <div className="arch-host-foot">
+                  <span>alpine 3.24</span>
+                  <span>cloudflared</span>
+                  <span>tailscale</span>
+                  <span>battery ups</span>
+                </div>
+              </div>
             </div>
           </div>
 
