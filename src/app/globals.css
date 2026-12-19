@@ -51,6 +51,12 @@ html {
   scroll-padding-top: 24px;
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
 }
 
 body {

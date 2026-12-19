@@ -306,10 +306,13 @@ a.fx-shot:focus-visible .fx-shot-open {
     scroll-snap-align: start;
   }
   .fx-item {
-    grid-template-areas: 'sym';
+    grid-template-areas:
+      'sym'
+      'name';
     grid-template-columns: auto;
+    gap: 2px;
     border: 1px solid var(--line);
-    padding: 10px 14px;
+    padding: 9px 13px;
   }
   .fx-item::before {
     left: 12px;
@@ -323,9 +326,27 @@ a.fx-shot:focus-visible .fx-shot-open {
   .fx-item.is-sel::before {
     transform: scaleX(1);
   }
-  .fx-name,
+  .fx-name {
+    font-size: 11px;
+    white-space: nowrap;
+    max-width: 18ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .fx-list-foot {
-    display: none;
+    padding: 6px 12px;
+    font-size: 10.5px;
+    border-top: 1px solid var(--line);
+  }
+  .fx-list ul > li {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .fx-group {
+    padding: 0 2px 3px;
+    font-size: 9.5px;
+    white-space: nowrap;
   }
 }
 
@@ -472,7 +493,7 @@ a.fx-shot:focus-visible .fx-shot-open {
 
 @media (max-width: 960px) {
   .fx-group {
-    display: none;
+    margin: 0;
   }
 }
 

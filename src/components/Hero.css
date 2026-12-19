@@ -228,12 +228,11 @@
   .neo-art {
     width: min(300px, 72%);
   }
-  .term-meta {
-    display: none;
-  }
   .term-bar {
-    grid-template-columns: auto 1fr;
-    gap: 14px;
+    gap: 12px;
+  }
+  .term-meta {
+    font-size: 11px;
   }
 }
 
@@ -260,7 +259,9 @@
 }
 .out {
   margin-top: clamp(40px, 5vw, 64px);
-  scroll-margin-top: 16px;
+  scroll-margin-top: 12px;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
   opacity: 0;
   transition: opacity 0.6s var(--ease);
 }
@@ -324,6 +325,7 @@
   flex-direction: column;
   justify-content: center;
   gap: clamp(16px, 2.4vw, 28px);
+  scroll-snap-align: start;
 }
 .first-screen .neo {
   margin-top: 0;
