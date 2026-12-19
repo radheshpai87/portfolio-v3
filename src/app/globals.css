@@ -53,11 +53,6 @@ html {
   background: var(--bg);
   overflow-x: clip;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-}
 
 body {
   min-height: 100vh;

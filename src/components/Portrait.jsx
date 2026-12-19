@@ -101,11 +101,18 @@ export default function Portrait({ start = true, delay = 0 }) {
       if (!raf) raf = requestAnimationFrame(draw);
     };
 
-    const onMove = (e) => {
-      if (reduced || e.pointerType === 'touch') return;
+    let hideTimer = 0;
+    const clearHideTimer = () => {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = 0;
+      }
+    };
+    const setLens = (clientX, clientY) => {
+      clearHideTimer();
       const r = cv.getBoundingClientRect();
-      mouse.tx = e.clientX - r.left;
-      mouse.ty = e.clientY - r.top;
+      mouse.tx = clientX - r.left;
+      mouse.ty = clientY - r.top;
       if (!mouse.on) {
         mouse.x = mouse.tx;
         mouse.y = mouse.ty;
@@ -113,11 +120,26 @@ export default function Portrait({ start = true, delay = 0 }) {
       mouse.on = true;
       kick();
     };
-    const onLeave = () => {
-      mouse.on = false;
-      mouse.tx = mouse.ty = -1e4;
-      mouse.x = mouse.y = -1e4;
-      kick();
+    const onMove = (e) => {
+      if (reduced) return;
+      if (e.pointerType === 'touch' && !mouse.on) return;
+      setLens(e.clientX, e.clientY);
+    };
+    const onDown = (e) => {
+      if (reduced) return;
+      setLens(e.clientX, e.clientY);
+    };
+    const onLeave = (e) => {
+      clearHideTimer();
+      const fadeOut = () => {
+        mouse.on = false;
+        mouse.tx = mouse.ty = -1e4;
+        mouse.x = mouse.y = -1e4;
+        kick();
+      };
+      // On touch, linger briefly so a quick tap clearly reveals the photo's colour.
+      if (e?.pointerType === 'touch') hideTimer = setTimeout(fadeOut, 1600);
+      else fadeOut();
     };
 
     size();
@@ -127,12 +149,19 @@ export default function Portrait({ start = true, delay = 0 }) {
       kick();
     });
     ro.observe(cv);
+    cv.addEventListener('pointerdown', onDown);
     cv.addEventListener('pointermove', onMove);
+    cv.addEventListener('pointerup', onLeave);
+    cv.addEventListener('pointercancel', onLeave);
     cv.addEventListener('pointerleave', onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      clearHideTimer();
       ro.disconnect();
+      cv.removeEventListener('pointerdown', onDown);
       cv.removeEventListener('pointermove', onMove);
+      cv.removeEventListener('pointerup', onLeave);
+      cv.removeEventListener('pointercancel', onLeave);
       cv.removeEventListener('pointerleave', onLeave);
     };
   }, [reduced, start, delay]);
@@ -141,7 +170,7 @@ export default function Portrait({ start = true, delay = 0 }) {
     <canvas
       ref={ref}
       className="portrait"
-      style={{ aspectRatio: `${PORTRAIT_COLS} / ${ROWS}` }}
+      style={{ aspectRatio: `${PORTRAIT_COLS} / ${ROWS}`, touchAction: 'pan-y' }}
       role="img"
       aria-label="Dot-matrix portrait of Radhesh Pai"
     />
