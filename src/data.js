@@ -43,7 +43,6 @@ export const groups = [
   { id: 'flz', label: 'freelanzzers · client work' },
   { id: 'builds', label: 'builds & hackathons' },
   { id: 'campus', label: 'campus & events' },
-  { id: 'early', label: 'early days' },
 ];
 
 // `private: true` = closed source (client work); the source button says so.
@@ -107,6 +106,7 @@ export const projects = [
     params: 'const char *plain_english',
     year: 2026,
     kind: 'AI · databases',
+    award: '1st place @ Srinathon 2.0, for the first version',
     description: 'Ask PostgreSQL, MongoDB and Elasticsearch questions in plain English.',
     tech: ['Next.js', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Elasticsearch', 'React Flow', 'Docker'],
     image: '/project-img/nlpq.webp',
@@ -191,7 +191,12 @@ export const projects = [
     kind: 'client · 3D real estate',
     description: 'Walk through a home in 3D before it\'s built.',
     tech: ['Next.js', 'Three.js', 'GSAP', 'Lenis', 'Docker'],
-    image: '/project-img/meridian.webp',
+    image: '/project-img/meridian-floor.webp',
+    shots: [
+      ['3D floor plan', '/project-img/meridian-floor.webp'],
+      ['walk inside', '/project-img/meridian-inside.webp'],
+      ['landing page', '/project-img/meridian.webp'],
+    ],
     github: null,
     private: true,
     live: 'https://realty.radhesh.me/',
@@ -226,40 +231,10 @@ export const projects = [
     image: '/project-img/flz.webp',
     github: 'https://github.com/radheshpai87/freelanzzers-website',
     live: 'https://freelanzzers-website.vercel.app',
-  },  {
-    id: 'novadesk',
-    group: 'flz',
-    sym: 'nova_desk',
-    title: 'Nova Desk',
-    ret: 'approval_t',
-    params: 'request_t *req, role_t role',
-    year: 2026,
-    kind: 'SaaS · RBAC',
-    description: 'IT requests with role-based approvals and an audit trail.',
-    tech: ['Next.js', 'Prisma', 'PostgreSQL', 'Auth.js', 'Zod', 'Docker'],
-    image: '/project-img/novadesk.webp',
-    github: 'https://github.com/radheshpai87/SaaSRBAC',
-    live: null,
   },
-
   // ── builds & hackathons ──────────────────────────────────
 
-  {
-    id: 'nlp',
-    group: 'builds',
-    sym: 'nlp_engine_v1',
-    title: 'NLP Engine for Employee Data (v1)',
-    ret: 'sql_t',
-    params: 'const char *plain_english',
-    year: 2025,
-    kind: 'AI · data',
-    award: '1st place @ Srinathon 2.0',
-    description: 'Plain English in, SQL out. The hackathon-winning first version.',
-    tech: ['React', 'TypeScript', 'Express', 'Gemini', 'MySQL', 'PostgreSQL'],
-    image: '/project-img/nlp.webp',
-    github: 'https://github.com/radheshpai87/NLP-Engine-for-employee-data',
-    live: null,
-  },  {
+{
     id: 'yscam',
     group: 'builds',
     sym: 'yscam',
@@ -275,7 +250,8 @@ export const projects = [
     github: 'https://github.com/radheshpai87/YSCAM-Fontend',
     live: 'https://yscam.vercel.app/',
     links: [['api source', 'https://github.com/radheshpai87/YSCAM'], ['api live', 'https://yscam-api.onrender.com/health']],
-  },  {
+  },
+  {
     id: 'runway',
     group: 'builds',
     sym: 'runway360',
@@ -295,22 +271,6 @@ export const projects = [
 
 
 
-  {
-    id: 'forge',
-    group: 'builds',
-    sym: 'forge_ai',
-    title: 'Forge AI',
-    ret: 'roadmap_t',
-    params: 'founder_t *ctx',
-    year: 2025,
-    kind: 'AI · startups',
-    event: 'built at Vibathon @ Polaris School of Technology',
-    description: 'An AI co-pilot that turns a founder\'s idea into a roadmap.',
-    tech: ['React', 'Express', 'Drizzle', 'PostgreSQL', 'Gemini', 'React Flow'],
-    image: '/project-img/forge.webp',
-    github: 'https://github.com/radheshpai87/forge.ai',
-    live: null,
-  },
 
   // ── campus & events ──────────────────────────────────────
   {
@@ -341,8 +301,9 @@ export const projects = [
     tech: ['Next.js', 'TypeScript', 'Server-Sent Events', 'Framer Motion', 'Docker'],
     image: '/project-img/quiz.webp',
     github: 'https://github.com/radheshpai87/teachers-day-quiz',
-    live: 'https://quiz.radhesh.me',
-  },  {
+    live: null,
+  },
+  {
     id: 'hackjudge',
     group: 'campus',
     sym: 'hackjudge',
@@ -356,21 +317,6 @@ export const projects = [
     image: '/project-img/hackjudge.webp',
     github: 'https://github.com/radheshpai87/HackJudge',
     live: null,
-  },
-  {
-    id: 'navaratri',
-    group: 'campus',
-    sym: 'navaratri',
-    title: 'Naitra Navaratri 3.0',
-    ret: 'void',
-    params: 'night_t garba',
-    year: 2026,
-    kind: 'event site',
-    description: 'Schedule and guide for a campus Garba night.',
-    tech: ['React', 'TypeScript', 'Vite'],
-    image: '/project-img/navaratri.webp',
-    github: 'https://github.com/radheshpai87/naitranavaratriSOP',
-    live: 'https://naitranavaratri-sop.vercel.app',
   },
   {
     id: 'gpa',
@@ -388,38 +334,6 @@ export const projects = [
     live: 'https://yset-gpa.vercel.app',
   },
 
-  // ── early days ───────────────────────────────────────────
-  {
-    id: 'v2',
-    group: 'early',
-    sym: 'portfolio_v2',
-    title: 'Portfolio v2',
-    ret: 'void',
-    params: 'void',
-    year: 2025,
-    kind: 'web',
-    description: 'My second portfolio: a terminal-style site in React, before this one.',
-    tech: ['React', 'Vite', 'CSS'],
-    image: '/project-img/portfolio-v2.webp',
-    github: 'https://github.com/radheshpai87/portfolio_website_v2',
-    live: 'https://radz.is-a.dev/',
-  },
-  {
-    id: 'v1',
-    group: 'early',
-    sym: 'portfolio_v1',
-    title: 'Portfolio v1',
-    ret: 'void',
-    params: 'void',
-    comment: '__deprecated',
-    year: 2024,
-    kind: 'web',
-    description: 'My first portfolio, still running.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    image: '/project-img/portfolio-old.webp',
-    github: 'https://github.com/radheshpai87/radheshpai87.github.io',
-    live: 'https://radheshpai87.github.io/',
-  },
 ];
 
 // Skills as linked libraries. `xrefs` point at project ids above.
@@ -428,21 +342,21 @@ export const modules = [
     lib: 'lang.a',
     note: 'languages',
     symbols: [
-      { name: 'TypeScript', xrefs: ['naksha', 'tandemrun', 'restro', 'pos', 'novadesk', 'iccaqi'] },
+      { name: 'TypeScript', xrefs: ['naksha', 'tandemrun', 'restro', 'pos', 'iccaqi'] },
       { name: 'Python', xrefs: ['checkdk', 'nlpq', 'autoaudit'] },
-      { name: 'JavaScript', xrefs: ['v1'] },
+      { name: 'JavaScript', xrefs: [] },
       { name: 'Rust', xrefs: [] },
       { name: 'C++', xrefs: [] },
       { name: 'Java', xrefs: [] },
-      { name: 'SQL', xrefs: ['nlpq', 'nlp', 'novadesk'] },
+      { name: 'SQL', xrefs: ['nlpq'] },
     ],
   },
   {
     lib: 'libfrontend.so',
     note: 'interfaces',
     symbols: [
-      { name: 'Next.js', xrefs: ['naksha', 'restro', 'pos', 'clinic', 'meridian', 'novadesk', 'iccaqi', 'quiz', 'runway'] },
-      { name: 'React', xrefs: ['checkdk', 'studio', 'forge', 'navaratri', 'yscam'] },
+      { name: 'Next.js', xrefs: ['naksha', 'restro', 'pos', 'clinic', 'meridian', 'iccaqi', 'quiz', 'runway'] },
+      { name: 'React', xrefs: ['checkdk', 'studio', 'yscam'] },
       { name: 'Three.js', xrefs: ['naksha', 'meridian'] },
       { name: 'Tailwind CSS', xrefs: ['flz', 'gpa', 'yscam'] },
       { name: 'GSAP & motion', xrefs: ['checkdk', 'pos', 'meridian', 'quiz'] },
@@ -457,8 +371,8 @@ export const modules = [
       { name: 'Node.js', xrefs: ['tandemrun', 'restro'] },
       { name: 'FastAPI', xrefs: ['checkdk', 'nlpq', 'autoaudit'] },
       { name: 'Django', xrefs: [] },
-      { name: 'PostgreSQL', xrefs: ['naksha', 'nlpq', 'restro', 'clinic', 'novadesk', 'forge'] },
-      { name: 'Prisma', xrefs: ['restro', 'clinic', 'novadesk'] },
+      { name: 'PostgreSQL', xrefs: ['naksha', 'nlpq', 'restro', 'clinic'] },
+      { name: 'Prisma', xrefs: ['restro', 'clinic'] },
       { name: 'MongoDB', xrefs: ['nlpq', 'hackjudge'] },
       { name: 'SQLite', xrefs: ['pos'] },
       { name: 'WebSockets & SSE', xrefs: ['restro', 'quiz'] },
@@ -470,7 +384,7 @@ export const modules = [
     symbols: [
       { name: 'LLM agents', xrefs: ['tandemrun'] },
       { name: 'RAG', xrefs: ['nlpq'] },
-      { name: 'Gemini API', xrefs: ['runway', 'forge', 'nlp'] },
+      { name: 'Gemini API', xrefs: ['runway'] },
       { name: 'YOLOv8 & vision', xrefs: ['autoaudit'] },
       { name: 'Scikit-learn', xrefs: ['autoaudit'] },
     ],
@@ -480,7 +394,7 @@ export const modules = [
     note: 'kernel module',
     symbols: [
       { name: 'Ethical hacking', tag: 'cert', xrefs: [] },
-      { name: 'Auth & RBAC', xrefs: ['novadesk', 'studio'] },
+      { name: 'Auth & RBAC', xrefs: ['studio'] },
       { name: 'Encryption at rest', xrefs: ['clinic'] },
       { name: 'Config security', xrefs: ['checkdk'] },
       { name: 'Fraud detection', xrefs: ['yscam'] },
@@ -697,18 +611,37 @@ export const homelab = {
     ['battery', '788 cycles · 66% health · its UPS'],
   ],
   // shown only when the live stream can't be reached
-  saved: { cpu_pct: 2, mem_used_kb: 2202000, mem_total_kb: 8039760, cpu_temp_c: 65, rx_bps: 3000, tx_bps: 1500, containers: 18, healthy: 18 },
+  saved: { cpu_pct: 2, mem_used_kb: 2202000, mem_total_kb: 8039760, cpu_temp_c: 65, rx_bps: 3000, tx_bps: 1500, containers: 19, healthy: 18 },
 };
 
-// The two machines I carry around.
-export const gear = [
-  {
+// The two machines I carry around. The laptop's specs were read off the machine itself (23 Dec 2026).
+export const gear = {
+  laptop: {
+    name: 'ROG Zephyrus G16',
     label: 'daily driver',
-    name: 'ASUS ROG Zephyrus G16',
-    specs: ['i7-13620H', 'RTX 4060', '32 GB', '512 GB SSD', 'Omarchy (Arch) + Hyprland'],
+    specs: [
+      ['cpu', 'i7-13620H · 10C / 16T · 4.9 GHz'],
+      ['gpu', 'GeForce RTX 4060 · 8 GB'],
+      ['memory', '32 GB'],
+      ['disk', '512 GB SSD'],
+      ['display', '16" · 1920×1200 · 165 Hz'],
+      ['os', 'Omarchy 4.6 (Arch)'],
+      ['wm', 'Hyprland 0.57'],
+    ],
   },
-  { label: 'phone', name: 'Samsung Galaxy S23 Ultra', specs: ['Snapdragon 8 Gen 2', '6.8" AMOLED', '200 MP camera'] },
-];
+  phone: {
+    name: 'Galaxy S23 Ultra',
+    label: 'phone',
+    specs: [
+      ['os', 'Android 17'],
+      ['memory', '12 GB'],
+      ['storage', '256 GB'],
+      ['chip', 'Snapdragon 8 Gen 2'],
+      ['display', '6.8" AMOLED'],
+      ['camera', '200 MP'],
+    ],
+  },
+};
 
 // Open-source work, shown as `gh pr list` in the log section.
 export const openSource = [

@@ -25,7 +25,7 @@ section prints as the output of a command.
 <td width="50%" valign="top">
 
 ### `ls ~/work`
-23 projects as C functions: grouped, filterable with `/`, stepped with `↑ ↓`.
+17 projects as C functions: grouped, filterable with `/`, stepped with `↑ ↓`.
 
 <img src="docs/screenshots/work.webp" alt="Selected work: a list of projects beside a preview">
 </td>

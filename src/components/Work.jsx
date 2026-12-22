@@ -53,6 +53,8 @@ function Detail({ p }) {
   const href = p.live || p.github;
   const Shot = href ? 'a' : 'div';
   const tilt = useTilt(4);
+  const [shot, setShot] = useState(0);
+  const [shotName, image] = p.shots?.[shot] ?? ['Screenshot', p.image];
 
   return (
     <article className="fx-view" key={p.id} aria-live="polite">
@@ -98,9 +100,9 @@ function Detail({ p }) {
           </span>
           <span className="fx-shot-url">{(p.live || p.github || `~/projects/${p.sym}`).replace(/^https?:\/\//, '')}</span>
         </div>
-        <div className="fx-shot-img" style={p.image ? { '--shot': `url(${p.image})` } : undefined}>
-          {p.image ? (
-            <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" decoding="async" />
+        <div className="fx-shot-img" style={image ? { '--shot': `url(${image})` } : undefined}>
+          {image ? (
+            <img src={image} alt={`${p.title}, ${shotName}`} loading="lazy" decoding="async" />
           ) : (
             <Placeholder p={p} />
           )}
@@ -111,6 +113,15 @@ function Detail({ p }) {
           )}
         </div>
       </Shot>
+      {p.shots && (
+        <div className="fx-shots mono" role="group" aria-label={`Screenshots of ${p.title}`}>
+          {p.shots.map(([name], i) => (
+            <button key={name} type="button" aria-pressed={i === shot} onClick={() => setShot(i)}>
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="fx-body">
         <p className="fx-desc">{p.description}</p>
@@ -288,7 +299,7 @@ export default function Work({ selected, onSelect }) {
             </div>
           </div>
 
-          <Detail p={p} />
+          <Detail key={p.id} p={p} />
         </div>
       </div>
     </section>
